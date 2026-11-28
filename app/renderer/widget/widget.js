@@ -4,6 +4,7 @@ import { createPet, stepPet } from '../../shared/pet-brain.js';
 import { VoicePlayer } from './audio.js';
 
 const $ = (s) => document.querySelector(s);
+const PET = 84; // micro pet size (px)
 const body = document.body;
 
 // In a plain browser (no Electron preload) run a self-contained demo so the UI can be previewed.
@@ -71,6 +72,10 @@ function setSpeaking(on) {
   $('#speakState').textContent = on ? 'speaking' : S.current ? (S.engine.state === 'ready' ? 'thinking…' : 'waking up…') : '';
   if (on) S.captionStart = performance.now();
   if (!on && !S.current) setSession(null);
+}
+
+function squash(v) {
+  S.squash = v;
 }
 
 function setCaption(text, dim = false) {
@@ -162,7 +167,7 @@ function applyMode(mode) {
   body.classList.remove('mode-normal', 'mode-mini', 'mode-micro');
   body.classList.add(`mode-${mode}`);
   if (mode === 'micro') {
-    S.pet = createPet({ width: innerWidth, size: 140 });
+    S.pet = createPet({ width: innerWidth, size: PET });
   }
   if (S.settings) mountAvatar();
   requestAnimationFrame(sendHitRects);
@@ -175,6 +180,13 @@ function rectOf(el, pad = 0) {
 
 let lastRects = '';
 function sendHitRects() {
+  if (S.grab?.active) {
+    // Carrying the pet: catch every pointer event so the drag never slips through to apps underneath.
+    const key = `grab${innerWidth}x${innerHeight}`;
+    if (key !== lastRects) kv.hitRects([{ x: 0, y: 0, w: innerWidth, h: innerHeight }]);
+    lastRects = key;
+    return;
+  }
   const els = [...document.querySelectorAll(`#${S.mode === 'normal' ? 'panel' : S.mode} [data-hit], #${S.mode === 'normal' ? 'panel' : S.mode}[data-hit]`)];
   const rects = els.filter((e) => e.offsetParent !== null || e.id === 'panel').map((e) => rectOf(e, 2));
   const key = JSON.stringify(rects);
@@ -203,8 +215,31 @@ document.addEventListener('pointerdown', (e) => {
   const onAvatar = e.target.closest('.avatar, .pet');
   down = { t: performance.now(), sx: S.pointer?.sx ?? e.screenX, sy: S.pointer?.sy ?? e.screenY, onAvatar: !!onAvatar };
   if (dragEl && S.mode !== 'micro') kv.dragStart();
+  if (S.mode === 'micro' && onAvatar && S.pet) {
+    // Maybe a pick-up: becomes one once the pointer moves a few pixels (otherwise it's a poke).
+    S.grab = { sx: e.screenX, sy: e.screenY, active: false };
+    try {
+      e.target.setPointerCapture(e.pointerId);
+    } catch {}
+  }
+});
+document.addEventListener('pointermove', (e) => {
+  if (!S.grab) return;
+  if (!S.grab.active && Math.hypot(e.screenX - S.grab.sx, e.screenY - S.grab.sy) > 6) pickUp();
+  // The window's bottom-left corner never moves (it only grows upwards while carrying), so the hand's position
+  // relative to it stays valid across the resize.
+  S.grab.hx = e.clientX;
+  S.grab.hup = innerHeight - e.clientY;
 });
 document.addEventListener('pointerup', () => {
+  if (S.grab) {
+    const wasCarrying = S.grab.active;
+    S.grab = null;
+    down = null;
+    if (!wasCarrying) poke();
+    else sendHitRects();
+    return;
+  }
   if (!down) return;
   kv.dragEnd();
   const moved = S.pointer ? Math.hypot(S.pointer.sx - down.sx, S.pointer.sy - down.sy) : 0;
@@ -214,6 +249,30 @@ document.addEventListener('pointerup', () => {
 document.addEventListener('dblclick', (e) => {
   if (S.mode === 'mini' && e.target.closest('.bubble')) kv.cmd('mode', 'normal');
 });
+
+/** Where the hand holds the pet, as {x, height above ground}; the feet hang below the pointer. */
+function hand() {
+  const g = S.grab;
+  if (g.hx != null) return { x: g.hx, y: g.hup - PET * 0.8 };
+  if (S.pointer) return { x: S.pointer.x, y: innerHeight - S.pointer.y - PET * 0.8 };
+  return null;
+}
+
+function pickUp() {
+  S.grab.active = true;
+  kv.lift(true);
+  react(S.rig, 'surprised');
+  player.chime('blip');
+  sendHitRects();
+}
+
+function puff(x) {
+  const d = $('#dust');
+  d.style.left = `${Math.round(x)}px`;
+  d.classList.remove('go');
+  void d.offsetWidth; // restart the animation
+  d.classList.add('go');
+}
 
 function poke() {
   if (S.mode === 'micro') {
@@ -260,6 +319,7 @@ kv.on('engine', (e) => {
 });
 kv.on('state', (st) => renderHistory(st.history));
 kv.on('mode', (m) => applyMode(m.mode));
+kv.on('lift', () => sendHitRects());
 kv.on('pointer', (p) => {
   S.pointer = p;
   S.pointerAt = performance.now();
@@ -291,7 +351,7 @@ function frame(now) {
   // Adaptive frame rate (constitution VI: idle CPU budget): full speed only while something lively
   // happens; otherwise sleep between frames instead of waking on every display refresh.
   const pet = S.mode === 'micro' ? S.pet : null;
-  const lively = S.speaking || S.current || S.rig.reaction || (pet && ['chase', 'pounce', 'react', 'talk'].includes(pet.mode));
+  const lively = S.speaking || S.current || S.rig.reaction || S.grab || (pet && ['chase', 'pounce', 'react', 'talk', 'held', 'fall', 'landed'].includes(pet.mode));
   const active = pet?.walking || S.rig.walking > 0.05 || now - S.pointerAt < 800;
   const fps = lively ? 60 : active ? 30 : now - S.pointerAt < 4000 ? 12 : 6; // deep idle: just breathing
   if (fps >= 60) requestAnimationFrame(frame);
@@ -325,8 +385,21 @@ function frame(now) {
       chase: S.settings?.microChase !== false,
       speedMul: S.settings?.microSpeed ?? 1,
       clicked: S.petClicked,
+      // Carried: the hand holds the pet by the scruff, so its feet hang below the pointer.
+      held: S.grab?.active ? hand() : null,
     });
     S.petClicked = false;
+    if (pet.lastEvent === 'bounce') {
+      squash(0.75);
+      player.chime('blip');
+    }
+    if (pet.lastEvent === 'wall') player.chime('blip');
+    if (pet.lastEvent === 'land') {
+      squash(0.7);
+      puff(pet.x);
+      setTimeout(() => react(S.rig, 'happy'), 250); // dusts itself off
+      if (!S.grab) kv.lift(false);
+    }
     if (pet.lastEvent === 'pounce') react(S.rig, 'pounce');
     if (pet.lastEvent === 'caught') {
       react(S.rig, 'happy');
@@ -340,7 +413,20 @@ function frame(now) {
     walking = pet.walking;
     facing = pet.facing;
     const petEl = $('#pet');
-    petEl.style.transform = `translateX(${Math.round(pet.x - pet.size / 2)}px)`;
+    // Dangle while held (swings against the hand's motion), stretch while falling, squash on landing.
+    const held = pet.mode === 'held';
+    const target = held ? Math.max(-35, Math.min(35, -pet.vx * 0.035)) + Math.sin(now / 70) * 4 : 0;
+    S.swing = (S.swing || 0) + (target - (S.swing || 0)) * Math.min(1, dt * (held ? 10 : 6));
+    const stretch = pet.mode === 'fall' ? Math.min(0.14, Math.abs(pet.vy) / 5000) : 0;
+    S.squash = (S.squash ?? 1) + (1 - (S.squash ?? 1)) * Math.min(1, dt * 9);
+    const sy = (1 + stretch) * S.squash;
+    const sx = 1 / Math.sqrt(sy);
+    petEl.style.transformOrigin = held ? '50% 12%' : '50% 100%';
+    petEl.style.transform = `translate(${Math.round(pet.x - pet.size / 2)}px, ${-Math.round(pet.y)}px) rotate(${S.swing.toFixed(1)}deg) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+    if (held) {
+      walking = true; // legs kick in the air
+      gaze = { x: 0, y: 0.8 };
+    } else if (pet.mode === 'fall') gaze = { x: 0, y: -0.7 };
     if (pet.mode === 'talk') gaze = { x: 0, y: 0.1 };
     if (pet.mode === 'sit') gaze = gaze || { x: facing * 0.3, y: 0.2 };
     if (now - lastRectSend > 50) {
@@ -349,7 +435,7 @@ function frame(now) {
     }
   }
 
-  stepRig(S.rig, dt, { rms, centroid, speaking, gaze, walking, walkSpeed: S.pet?.mode === 'chase' ? 13 : 7, facing });
+  stepRig(S.rig, dt, { rms, centroid, speaking, gaze, walking, walkSpeed: S.pet?.mode === 'held' ? 20 : S.pet?.mode === 'chase' ? 13 : 7, facing });
   S.avatar?.inst.update(S.rig, dt);
 
   // HUD rings turn slowly, faster while speaking (driven here so they share the throttled frame rate).

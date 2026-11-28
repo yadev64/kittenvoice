@@ -1,6 +1,6 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
-const IN = ['init', 'settings', 'engine', 'state', 'play', 'chunk', 'eos', 'halt', 'pointer', 'mode'];
+const IN = ['init', 'settings', 'engine', 'state', 'play', 'chunk', 'eos', 'halt', 'pointer', 'mode', 'lift'];
 
 contextBridge.exposeInMainWorld('kv', {
   on(channel, fn) {
@@ -15,4 +15,5 @@ contextBridge.exposeInMainWorld('kv', {
   hitRects: (rects) => ipcRenderer.send('widget:hit-rects', rects),
   dragStart: () => ipcRenderer.send('widget:drag-start'),
   dragEnd: () => ipcRenderer.send('widget:drag-end'),
+  lift: (on) => ipcRenderer.send('widget:lift', !!on),
 });

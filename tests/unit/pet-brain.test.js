@@ -68,3 +68,42 @@ test('click triggers a reaction; chase can be disabled', () => {
   stepPet(q, 0.03, { ...ENV, chase: false, pointer: { x: 610, y: 150 } });
   assert.notEqual(q.mode, 'chase');
 });
+
+test('pick up, carry and drop: falls, bounces, lands, then wanders again', () => {
+  const p = createPet({ width: 1200 });
+  p.x = 300;
+  const dt = 1 / 60;
+  stepPet(p, dt, { ...ENV, held: { x: 300, y: 0 } });
+  assert.equal(p.lastEvent, 'lifted');
+  for (let i = 1; i <= 30; i++) stepPet(p, dt, { ...ENV, held: { x: 300 + i * 4, y: i * 12 } }); // carry up and right
+  assert.equal(p.mode, 'held');
+  assert.ok(p.y >= 300 && p.x > 400);
+  const events = [];
+  stepPet(p, dt, ENV); // released
+  assert.equal(p.mode, 'fall');
+  assert.ok(p.vx > 0, 'keeps the throw');
+  for (let i = 0; i < 300 && p.mode === 'fall'; i++) {
+    stepPet(p, dt, ENV);
+    if (p.lastEvent) events.push(p.lastEvent);
+  }
+  assert.ok(events.includes('bounce'), events.join());
+  assert.equal(events.at(-1), 'land');
+  assert.equal(p.y, 0);
+  run(p, 3, ENV);
+  assert.ok(['idle', 'walk', 'sit'].includes(p.mode), p.mode);
+});
+
+test('a hard throw bounces off the screen edge', () => {
+  const p = createPet({ width: 600 });
+  p.x = 500;
+  stepPet(p, 1 / 60, { ...ENV, width: 600, held: { x: 500, y: 200 } });
+  stepPet(p, 1 / 60, { ...ENV, width: 600, held: { x: 560, y: 220 } });
+  stepPet(p, 1 / 60, { ...ENV, width: 600 });
+  const events = [p.lastEvent];
+  for (let i = 0; i < 200 && p.mode === 'fall'; i++) {
+    stepPet(p, 1 / 60, { ...ENV, width: 600 });
+    if (p.lastEvent) events.push(p.lastEvent);
+  }
+  assert.ok(events.includes('wall'), events.join());
+  assert.ok(p.x <= 600 - 42);
+});

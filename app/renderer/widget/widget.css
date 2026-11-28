@@ -104,12 +104,21 @@ body.booting .panel { opacity: 0; transform: scale(0.94) translateY(8px); }
 
 /* ── MICRO ─────────────────────────────────────────────────────────── */
 .micro { position: absolute; inset: 0; }
-.pet { position: absolute; bottom: 0; width: 140px; height: 140px; cursor: pointer; will-change: transform; }
-#avatarMicro { inset: 0; }
-.speech { position: absolute; bottom: 124px; left: 50%; transform: translateX(-50%) scale(0.6); transform-origin: 50% 100%; opacity: 0; pointer-events: none;
-  width: max-content; min-width: 120px; max-width: 280px; padding: 7px 11px; border-radius: 14px;
+.pet { position: absolute; bottom: 0; left: 0; width: 84px; height: 84px; cursor: grab; will-change: transform; touch-action: none; }
+.pet:active { cursor: grabbing; }
+.dust { position: absolute; bottom: 2px; width: 0; height: 0; pointer-events: none; }
+.dust i { position: absolute; left: -6px; bottom: 0; width: 12px; height: 12px; border-radius: 50%; background: rgba(210, 200, 220, 0.85); opacity: 0; }
+.dust.go i { animation: puff 0.55s ease-out forwards; }
+.dust.go i:nth-child(1) { --dx: -34px; --dy: -6px; }
+.dust.go i:nth-child(2) { --dx: -18px; --dy: -14px; animation-delay: 0.03s; }
+.dust.go i:nth-child(3) { --dx: 18px; --dy: -14px; animation-delay: 0.03s; }
+.dust.go i:nth-child(4) { --dx: 34px; --dy: -6px; }
+@keyframes puff { 0% { opacity: 0.9; transform: translate(0, 0) scale(0.6); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.6); } }
+#avatarMicro { left: -14px; right: -14px; top: -18px; bottom: -4px; pointer-events: none; }
+.speech { position: absolute; bottom: 74px; left: 50%; transform: translateX(-50%) scale(0.6); transform-origin: 50% 100%; opacity: 0; pointer-events: none;
+  width: max-content; min-width: 110px; max-width: 240px; padding: 6px 10px; border-radius: 12px;
   background: linear-gradient(165deg, var(--bg1), var(--bg2)); border: 1px solid var(--line); color: var(--ink);
-  font-size: 11.5px; line-height: 1.35; box-shadow: 0 8px 20px rgba(20,10,30,0.3);
+  font-size: 11px; line-height: 1.35; box-shadow: 0 8px 20px rgba(20,10,30,0.3);
   transition: opacity 0.2s, transform 0.25s cubic-bezier(.2,.9,.3,1.4);
 }
 .speech::after { content: ''; position: absolute; left: 50%; bottom: -6px; width: 10px; height: 10px; background: var(--bg2); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transform: translateX(-50%) rotate(45deg); }

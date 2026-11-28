@@ -1,13 +1,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { EventEmitter } from 'node:events';
+import { voiceFor } from '../shared/characters.js';
 
 export const AVATARS = ['kitten', 'owl', 'robot', 'orb', 'dog', 'buddy'];
 export const MODES = ['normal', 'mini', 'micro'];
 
 export const DEFAULTS = Object.freeze({
   model: 'KittenML/kitten-tts-2-nano',
-  voice: 'Otis',
+  voice: 'Serena',
   language: 'en',
   speed: 1.0,
   maxChars: 500,
@@ -107,6 +108,7 @@ export class SettingsStore extends EventEmitter {
       e.status = 400;
       throw e;
     }
+    patch = { ...patch, ...voiceFor(patch, this.data) }; // each character brings its own voice
     const changed = Object.keys(patch).filter((k) => JSON.stringify(this.data[k]) !== JSON.stringify(patch[k]));
     if (!changed.length) return this.get();
     this.data = normalize({ ...this.data, ...patch });
