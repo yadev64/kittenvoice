@@ -1,0 +1,38 @@
+{
+  "name": "kittenvoice",
+  "version": "0.1.0",
+  "description": "A floating, lip-syncing AI companion that speaks for your coding agents (Claude Code, OpenCode) using local KittenTTS.",
+  "license": "MIT",
+  "type": "module",
+  "main": "app/main/main.js",
+  "bin": {
+    "kittenvoice": "cli/kittenvoice.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yadev64/kittenvoice.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/unit/ tests/contract/",
+    "engine:sync": "uv sync --project engine",
+    "engine:smoke": "uv run --project engine python -m kittenvoice_engine.smoke"
+  },
+  "keywords": [
+    "tts",
+    "kittentts",
+    "claude-code",
+    "opencode",
+    "voice",
+    "avatar",
+    "desktop-pet",
+    "jarvis"
+  ],
+  "dependencies": {
+    "electron": "45.5.0",
+    "three": "0.187.0"
+  }
+}
