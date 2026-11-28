@@ -154,7 +154,7 @@ export class Widget {
   }
 
   #startPointerLoop() {
-    const hz = this.mode === 'micro' ? 40 : 20;
+    const hz = this.mode === 'micro' ? 30 : 15;
     let last = '';
     this.timer = setInterval(() => {
       const win = this.win;

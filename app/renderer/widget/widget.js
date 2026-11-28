@@ -268,12 +268,16 @@ kv.on('halt', (h) => {
 let last = performance.now();
 let lastRectSend = 0;
 function frame(now) {
-  requestAnimationFrame(frame);
   const dt = Math.min(0.1, (now - last) / 1000);
-  // Throttle when nothing is happening (constitution VI: idle CPU budget).
-  const busy = S.speaking || S.rig.reaction || S.mode === 'micro' || now - S.pointerAt < 1500 || S.rig.walking > 0.01;
-  if (!busy && now - last < 1000 / 24) return;
   last = now;
+  // Adaptive frame rate (constitution VI: idle CPU budget): full speed only while something lively
+  // happens; otherwise sleep between frames instead of waking on every display refresh.
+  const pet = S.mode === 'micro' ? S.pet : null;
+  const lively = S.speaking || S.current || S.rig.reaction || (pet && ['chase', 'pounce', 'react', 'talk'].includes(pet.mode));
+  const active = pet?.walking || S.rig.walking > 0.05 || now - S.pointerAt < 800;
+  const fps = lively ? 60 : active ? 30 : now - S.pointerAt < 4000 ? 12 : 6; // deep idle: just breathing
+  if (fps >= 60) requestAnimationFrame(frame);
+  else setTimeout(() => requestAnimationFrame(frame), 1000 / fps - 6);
 
   let { rms, centroid } = player.levels();
   let speaking = S.speaking;
@@ -330,12 +334,26 @@ function frame(now) {
   stepRig(S.rig, dt, { rms, centroid, speaking, gaze, walking, walkSpeed: S.pet?.mode === 'chase' ? 13 : 7, facing });
   S.avatar?.inst.update(S.rig, dt);
 
+  // HUD rings turn slowly, faster while speaking (driven here so they share the throttled frame rate).
+  if (S.mode !== 'micro' && (lively || active)) {
+    S.spin = (S.spin || 0) + dt * (S.speaking ? 3 : 1);
+    if (S.mode === 'normal') {
+      ringEls[0].setAttribute('transform', `rotate(${(S.spin * 9) % 360} 150 150)`);
+      ringEls[1].setAttribute('transform', `rotate(${(-S.spin * 20) % 360} 150 150)`);
+      ringEls[2].setAttribute('transform', `rotate(${(S.spin * 6) % 360} 150 150)`);
+      ringEls[3].setAttribute('transform', `rotate(${(S.spin * 40) % 360} 150 150)`);
+    } else miniRing.setAttribute('transform', `rotate(${(S.spin * 12) % 360} 80 80)`);
+  }
+
   // Voice-level rings.
-  const lvl = S.rig.level;
-  const circ = 2 * Math.PI * 106;
-  $('#levelRing').setAttribute('stroke-dasharray', `${(lvl * circ).toFixed(1)} ${circ}`);
-  const mc = 2 * Math.PI * 70;
-  $('#miniLevel').setAttribute('stroke-dasharray', `${(lvl * mc).toFixed(1)} ${mc}`);
+  const lvl = Math.round(S.rig.level * 200) / 200;
+  if (lvl !== S.lastLvl) {
+    S.lastLvl = lvl;
+    const circ = 2 * Math.PI * 106;
+    levelRing.setAttribute('stroke-dasharray', `${(lvl * circ).toFixed(1)} ${circ}`);
+    const mc = 2 * Math.PI * 70;
+    miniLevel.setAttribute('stroke-dasharray', `${(lvl * mc).toFixed(1)} ${mc}`);
+  }
   tickCaption(now);
 }
 
@@ -354,5 +372,9 @@ function frame(now) {
   }
 }
 
+const ringEls = ['.r1', '.r2', '.r3', '.r4'].map((c) => $('.rings ' + c));
+const miniRing = $('.mini-ring .thin');
+const levelRing = $('#levelRing');
+const miniLevel = $('#miniLevel');
 requestAnimationFrame(frame);
 kv.ready();

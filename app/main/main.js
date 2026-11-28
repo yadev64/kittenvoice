@@ -147,7 +147,7 @@ function applyLoginItem(enabled) {
   }
 }
 
-app.on('second-instance', () => openSettingsWindow());
+app.on('second-instance', (_e, argv) => argv.includes('--settings') && openSettingsWindow());
 app.on('window-all-closed', (e) => e.preventDefault?.()); // keep running in the tray
 app.on('before-quit', async () => {
   engine.stop();
