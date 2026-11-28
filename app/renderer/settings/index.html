@@ -83,6 +83,7 @@
       <div class="toggle"><div><b>Micro pet chases the mouse</b><span>It turns, follows, and pounces when your pointer comes near.</span></div><input type="checkbox" id="microChase"></div>
       <div class="row"><label>Pet walking speed <output id="microSpeedOut"></output></label><div class="ctl"><input type="range" id="microSpeed" min="0.3" max="2.5" step="0.1"></div></div>
       <div class="toggle"><div><b>Launch at login</b><span>Start KittenVoice when you sign in.</span></div><input type="checkbox" id="launchAtLogin"></div>
+      <div class="row"><label>Free memory when quiet</label><div class="ctl"><select id="engineIdleMinutes"><option value="0">Never (fastest replies)</option><option value="5">After 5 minutes</option><option value="15">After 15 minutes</option><option value="30">After 30 minutes</option><option value="60">After 1 hour</option></select><div class="hint">Releases the voice engine (~110 MB) when nobody has spoken for a while. The next reply takes a few extra seconds.</div></div></div>
       <div class="row"><label>Stop shortcut</label><div class="ctl"><input id="stopShortcut" spellcheck="false"><div class="hint">Electron accelerator, e.g. CommandOrControl+Shift+. — works from any app.</div></div></div>
     </section>
 

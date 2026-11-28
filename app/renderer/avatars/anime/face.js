@@ -238,12 +238,15 @@ export function drawMouth(ctx, x, y, m, ex) {
   const w = m.w * (0.5 + wide * 0.42 - open * 0.06) * (1 + ex.happy * 0.15);
   const h = m.w * (0.16 + open * 0.66) * (1.1 - wide * 0.35);
   const top = y - h * 0.18;
-  ctx.beginPath();
-  ctx.moveTo(x - w / 2, top);
-  ctx.quadraticCurveTo(x, top - h * 0.12 + (m.style === 'cat' || m.style === 'dog' ? h * 0.12 : 0), x + w / 2, top);
-  ctx.bezierCurveTo(x + w * 0.52, top + h * 0.75, x + w * 0.25, top + h, x, top + h);
-  ctx.bezierCurveTo(x - w * 0.25, top + h, x - w * 0.52, top + h * 0.75, x - w / 2, top);
-  ctx.closePath();
+  const mouthPath = () => {
+    ctx.beginPath();
+    ctx.moveTo(x - w / 2, top);
+    ctx.quadraticCurveTo(x, top - h * 0.12 + (m.style === 'cat' || m.style === 'dog' ? h * 0.12 : 0), x + w / 2, top);
+    ctx.bezierCurveTo(x + w * 0.52, top + h * 0.75, x + w * 0.25, top + h, x, top + h);
+    ctx.bezierCurveTo(x - w * 0.25, top + h, x - w * 0.52, top + h * 0.75, x - w / 2, top);
+    ctx.closePath();
+  };
+  mouthPath();
   ctx.fillStyle = m.color || '#6b1d2a';
   ctx.fill();
   ctx.save();
@@ -259,6 +262,7 @@ export function drawMouth(ctx, x, y, m, ex) {
     ctx.fillRect(x - w / 2, top - 1, w, h * 0.16);
   }
   ctx.restore();
+  mouthPath(); // the tongue replaced the current path; outline the mouth itself
   ctx.stroke();
   if (m.fang) {
     ctx.fillStyle = '#ffffff';

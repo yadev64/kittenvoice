@@ -1,4 +1,4 @@
-import { loadAvatar } from '../avatars/registry.js';
+import { loadAvatar, themeOf } from '../avatars/registry.js';
 import { createRig, stepRig, react, fakeVoice } from '../avatars/rig.js';
 import { createPet, stepPet } from '../../shared/pet-brain.js';
 import { VoicePlayer } from './audio.js';
@@ -38,15 +38,20 @@ const player = new VoicePlayer({
 });
 
 // ── helpers ───────────────────────────────────────────────────────────
-function hexToRgb(hex) {
-  const n = parseInt(hex.slice(1), 16);
-  return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
-}
+const root = document.documentElement.style;
 
-function setAccent(hex) {
-  document.documentElement.style.setProperty('--accent', hex);
-  document.documentElement.style.setProperty('--accent-rgb', hexToRgb(hex));
-  S.avatar?.inst.setAccent?.(hex);
+/** Theme the widget from the character: soft gradient for everyone, the Jarvis HUD for the orb only. */
+function applyTheme(s) {
+  const t = themeOf(s.avatar);
+  body.classList.toggle('hud', !!t.hud);
+  root.setProperty('--bg1', t.bg[0]);
+  root.setProperty('--bg2', t.bg[1]);
+  root.setProperty('--ink', t.ink);
+  root.setProperty('--sub', t.sub);
+  root.setProperty('--panel', t.panel);
+  root.setProperty('--line', t.line);
+  root.setProperty('--accent', t.hud ? s.accent : t.accent);
+  S.avatar?.inst.setAccent?.(s.accent);
 }
 
 function setSession(session) {
@@ -63,7 +68,7 @@ function setSession(session) {
 function setSpeaking(on) {
   S.speaking = on;
   body.classList.toggle('speaking', on);
-  $('#speakState').textContent = on ? 'speaking' : S.current ? 'preparing' : '';
+  $('#speakState').textContent = on ? 'speaking' : S.current ? (S.engine.state === 'ready' ? 'thinking…' : 'waking up…') : '';
   if (on) S.captionStart = performance.now();
   if (!on && !S.current) setSession(null);
 }
@@ -91,16 +96,23 @@ function tickCaption(now) {
 
 function engineStatus(e) {
   const st = $('#status');
-  st.className = 'status';
-  if (e.state === 'ready' && !e.loadingModel) st.textContent = 'ONLINE';
-  else if (e.loadingModel || e.state === 'loading' || e.state === 'starting') {
-    st.textContent = e.detail === 'downloading' ? 'LOADING MODEL' : 'WARMING UP';
-    st.classList.add('warn');
+  let text = 'Online';
+  let cls = '';
+  if (e.state === 'sleeping') {
+    text = 'Resting';
+    cls = 'sleep';
+  } else if (e.loadingModel || e.state === 'loading' || e.state === 'starting') {
+    text = e.detail === 'downloading' ? 'Loading voice…' : 'Waking up…';
+    cls = 'warn';
   } else if (e.state === 'error') {
-    st.textContent = 'ENGINE ERROR';
-    st.classList.add('err');
-  } else st.textContent = String(e.state || '').toUpperCase();
-  if (!S.current && e.error) setCaption(e.error, true);
+    text = 'Voice error';
+    cls = 'err';
+  }
+  st.textContent = text;
+  st.className = 'status' + (cls === 'warn' || cls === 'err' ? ' ' + cls : '');
+  body.classList.remove('status-warn', 'status-err', 'status-sleep');
+  if (cls) body.classList.add('status-' + cls);
+  if (!S.current && e.error && e.state === 'error') setCaption(e.error, true);
 }
 
 function renderHistory(history = []) {
@@ -217,12 +229,18 @@ function poke() {
 function applySettings(s) {
   const prev = S.settings;
   S.settings = s;
-  setAccent(s.accent);
+  applyTheme(s);
   player.setMuted(s.muted);
   body.classList.toggle('muted', s.muted);
   $('#muteBtn span').textContent = s.muted ? 'Muted' : 'Mute';
   if (!prev || prev.avatar !== s.avatar || prev.style !== s.style) mountAvatar();
 }
+
+// Right-click anywhere on the widget: native menu with modes, mute, settings and quit.
+document.addEventListener('contextmenu', (e) => {
+  e.preventDefault();
+  kv.cmd('menu');
+});
 
 kv.on('init', (p) => {
   $('#ver').textContent = 'v' + p.version;
@@ -335,7 +353,7 @@ function frame(now) {
   S.avatar?.inst.update(S.rig, dt);
 
   // HUD rings turn slowly, faster while speaking (driven here so they share the throttled frame rate).
-  if (S.mode !== 'micro' && (lively || active)) {
+  if (S.mode !== 'micro' && body.classList.contains('hud') && (lively || active)) {
     S.spin = (S.spin || 0) + dt * (S.speaking ? 3 : 1);
     if (S.mode === 'normal') {
       ringEls[0].setAttribute('transform', `rotate(${(S.spin * 9) % 360} 150 150)`);
@@ -349,6 +367,7 @@ function frame(now) {
   const lvl = Math.round(S.rig.level * 200) / 200;
   if (lvl !== S.lastLvl) {
     S.lastLvl = lvl;
+    root.setProperty('--lvl', lvl.toFixed(3));
     const circ = 2 * Math.PI * 106;
     levelRing.setAttribute('stroke-dasharray', `${(lvl * circ).toFixed(1)} ${circ}`);
     const mc = 2 * Math.PI * 70;

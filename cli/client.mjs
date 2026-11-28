@@ -86,13 +86,32 @@ export function launchApp(extraArgs = []) {
 /** Make sure the app is up; launch it and wait up to `waitMs`. */
 export async function ensureApp(waitMs = 60000) {
   if (await health()) return true;
-  if (!launchApp()) return false;
+  // Another caller (e.g. two agent hooks at once) may have just launched it: give that launch a moment.
+  const lock = path.join(HOME, 'launching');
+  let fresh = false;
+  try {
+    fresh = Date.now() - fs.statSync(lock).mtimeMs < 20000;
+  } catch {}
+  if (!fresh) {
+    fs.mkdirSync(HOME, { recursive: true });
+    fs.writeFileSync(lock, String(process.pid));
+    if (!launchApp()) return false;
+  }
   const end = Date.now() + waitMs;
   while (Date.now() < end) {
     await new Promise((r) => setTimeout(r, 400));
     if (await health(500)) return true;
   }
   return false;
+}
+
+export function pidAlive(pid) {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (e) {
+    return e.code === 'EPERM';
+  }
 }
 
 /** Run this CLI again, detached, so a hook can return immediately while delivery continues. */

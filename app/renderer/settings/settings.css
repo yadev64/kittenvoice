@@ -21,9 +21,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .logo { display: flex; align-items: center; gap: 8px; font: 600 12px var(--mono); letter-spacing: 0.3em; color: var(--accent); padding-left: 6px; -webkit-app-region: drag; }
 .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); animation: pulse 2.4s infinite; }
 @keyframes pulse { 50% { opacity: 0.35; } }
-.hero { position: relative; aspect-ratio: 1; border-radius: 22px; background: radial-gradient(circle at 50% 40%, rgba(var(--accent-rgb), 0.18), transparent 65%), var(--panel); border: 1px solid var(--line); overflow: hidden; }
+.hero { position: relative; aspect-ratio: 1; border-radius: 22px; background: linear-gradient(160deg, var(--hero1, #223), var(--hero2, #112)); border: 1px solid var(--line); overflow: hidden; transition: background 0.3s; }
 .hero-avatar { position: absolute; inset: 6%; }
-.hero-name { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font: 11px var(--mono); letter-spacing: 0.15em; color: var(--dim); text-transform: uppercase; }
+.hero-name { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font: 600 11px var(--mono); letter-spacing: 0.15em; color: var(--hero-ink, var(--dim)); opacity: 0.75; text-transform: uppercase; }
 nav { display: flex; flex-direction: column; gap: 2px; }
 nav a { text-decoration: none; color: var(--dim); padding: 8px 12px; border-radius: 10px; transition: background 0.15s, color 0.15s; }
 nav a:hover { color: var(--ink); background: rgba(255,255,255,0.03); }
@@ -52,7 +52,9 @@ pre { background: var(--panel); border: 1px solid var(--line); border-radius: 12
 .card { position: relative; border-radius: 18px; background: var(--panel); border: 1px solid rgba(255,255,255,0.06); cursor: pointer; overflow: hidden; transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s; text-align: left; padding: 0; }
 .card:hover { transform: translateY(-2px); border-color: var(--line); }
 .card.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 24px rgba(var(--accent-rgb), 0.2); }
-.card .stage { aspect-ratio: 1.15; background: radial-gradient(circle at 50% 45%, rgba(var(--accent-rgb), 0.1), transparent 70%); }
+.card .stage { position: relative; aspect-ratio: 1.15; background: linear-gradient(160deg, var(--c1, #223), var(--c2, #112)); }
+.card .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.card .stage canvas { position: absolute; inset: 0; }
 .card .meta { padding: 8px 12px 12px; }
 .card b { display: block; font-size: 14px; }
 .card span { font-size: 12px; color: var(--dim); }

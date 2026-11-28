@@ -1,4 +1,4 @@
-import { AVATARS, loadAvatar } from '../avatars/registry.js';
+import { AVATARS, loadAvatar, themeOf } from '../avatars/registry.js';
 import { createRig, stepRig, fakeVoice } from '../avatars/rig.js';
 
 const $ = (s) => document.querySelector(s);
@@ -42,6 +42,22 @@ async function mount(el, id, style, opts = {}) {
   return { inst: mod.create(el, { accent: S.accent, variant: 'face' }), rig: createRig(), el, id, ...opts };
 }
 
+/** Render one frame of an avatar into an <img> and free it (keeps memory low: no live 3D scenes per card). */
+async function snapshot(id, style, w, h) {
+  const box = document.createElement('div');
+  box.style.cssText = `position:fixed;left:-9999px;top:0;width:${w}px;height:${h}px`;
+  document.body.appendChild(box);
+  const mod = await loadAvatar(id, style);
+  const inst = mod.create(box, { accent: S.accent, variant: 'face' });
+  const rig = createRig();
+  stepRig(rig, 0.016, {});
+  inst.update(rig, 0.016);
+  const url = box.querySelector('canvas')?.toDataURL('image/png');
+  inst.dispose();
+  box.remove();
+  return url;
+}
+
 async function buildGallery() {
   previews.splice(0).forEach((p) => p.inst.dispose());
   const g = $('#gallery');
@@ -50,16 +66,42 @@ async function buildGallery() {
     const card = document.createElement('button');
     card.className = 'card' + (a.id === S.avatar ? ' on' : '');
     card.dataset.id = a.id;
-    card.innerHTML = `<div class="stage"></div><div class="meta"><b></b><span></span></div>`;
+    card.style.setProperty('--c1', a.theme.bg[0]);
+    card.style.setProperty('--c2', a.theme.bg[1]);
+    card.innerHTML = `<div class="stage"><img alt=""></div><div class="meta"><b></b><span></span></div>`;
     card.querySelector('b').textContent = a.name;
     card.querySelector('span').textContent = a.tagline;
     card.onclick = () => save({ avatar: a.id });
-    card.onmouseenter = () => (card.hover = true);
-    card.onmouseleave = () => (card.hover = false);
+    const stage = card.querySelector('.stage');
+    // Hovering brings the card to life; leaving frees it again.
+    card.onmouseenter = async () => {
+      card.hover = true;
+      if (card.live) return;
+      card.live = await mount(stage, a.id, S.style, { card });
+      card.live.inst.update(card.live.rig, 0.016);
+      if (!card.hover) return release(card);
+      previews.push(card.live);
+    };
+    card.onmouseleave = () => {
+      card.hover = false;
+      release(card);
+    };
     g.appendChild(card);
-    previews.push({ ...(await mount(card.querySelector('.stage'), a.id, S.style)), card });
+    card.dataset.snap = (await snapshot(a.id, S.style, 230, 200)) || '';
+    stage.querySelector('img').src = card.dataset.snap;
   }
   await buildHero();
+}
+
+function release(card) {
+  if (!card.live) return;
+  const i = previews.indexOf(card.live);
+  if (i >= 0) previews.splice(i, 1);
+  card.live.inst.dispose();
+  card.live = null;
+  const img = document.createElement('img');
+  img.src = card.dataset.snap || '';
+  card.querySelector('.stage').replaceChildren(img);
 }
 
 async function buildHero() {
@@ -94,8 +136,14 @@ function frame(now) {
 function applySettings(s) {
   const prev = S;
   S = s;
-  document.documentElement.style.setProperty('--accent', s.accent);
-  const n = parseInt(s.accent.slice(1), 16);
+  // The page follows the character: its gradient behind the hero, its accent on controls (orb/robot use the custom accent).
+  const t = themeOf(s.avatar);
+  const acc = t.hud || s.avatar === 'robot' ? s.accent : t.accent;
+  document.documentElement.style.setProperty('--accent', acc);
+  document.documentElement.style.setProperty('--hero1', t.bg[0]);
+  document.documentElement.style.setProperty('--hero2', t.bg[1]);
+  document.documentElement.style.setProperty('--hero-ink', t.ink);
+  const n = parseInt(acc.slice(1), 16);
   document.documentElement.style.setProperty('--accent-rgb', `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`);
   previews.forEach((p) => p.inst.setAccent?.(s.accent));
   $$('#style button').forEach((b) => b.classList.toggle('on', b.dataset.v === s.style));
@@ -114,6 +162,7 @@ function applySettings(s) {
   $('#maxChars').value = s.maxChars;
   $('#maxOut').textContent = `${s.maxChars} chars`;
   for (const k of ['greeting', 'muted', 'microChase', 'launchAtLogin']) $('#' + k).checked = !!s[k];
+  $('#engineIdleMinutes').value = String(s.engineIdleMinutes ?? 15);
   $('#microSpeed').value = s.microSpeed;
   $('#microSpeedOut').textContent = `${Number(s.microSpeed).toFixed(1)}×`;
   if (document.activeElement !== $('#stopShortcut')) $('#stopShortcut').value = s.stopShortcut;
@@ -236,6 +285,7 @@ function wire() {
   num('#microSpeed', 'microSpeed', (v) => `${Number(v).toFixed(1)}×`);
   for (const k of ['greeting', 'muted', 'microChase', 'launchAtLogin']) $('#' + k).onchange = () => save({ [k]: $('#' + k).checked });
   $('#stopShortcut').onchange = () => save({ stopShortcut: $('#stopShortcut').value.trim() });
+  $('#engineIdleMinutes').onchange = () => save({ engineIdleMinutes: Number($('#engineIdleMinutes').value) });
   $$('[data-agent]').forEach((c) => (c.onchange = () => save({ agents: { ...S.agents, [c.dataset.agent]: c.checked } })));
   $('#testBtn').onclick = () => test();
   $('#stopBtn').onclick = () => {

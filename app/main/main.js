@@ -1,4 +1,4 @@
-import { app, ipcMain, nativeImage, globalShortcut } from 'electron';
+import { app, ipcMain, nativeImage, globalShortcut, Menu } from 'electron';
 import fs from 'node:fs';
 import path from 'node:path';
 import { HOME, SETTINGS_FILE, RUNTIME_FILE, LOG_DIR, ENGINE_DIR, APP_ROOT, DEFAULT_PORT } from './paths.js';
@@ -9,18 +9,29 @@ import { Engine } from './engine.js';
 import { SpeechService } from './service.js';
 import { createServer, writeRuntime, clearRuntime } from './server.js';
 import { Widget, openSettingsWindow, settingsWindow } from './windows.js';
-import { createTray, registerStopShortcut } from './tray.js';
+import { createTray, registerStopShortcut, menuTemplate } from './tray.js';
 import { earlySwitches, setLaunchAtLogin, isMac } from './platform.js';
 import { integrationStatus, installHooks, uninstallHooks } from '../../cli/install-hooks.mjs';
+
+async function anotherInstanceRunning() {
+  try {
+    const rt = JSON.parse(fs.readFileSync(RUNTIME_FILE, 'utf8'));
+    if (!rt.pid || rt.pid === process.pid) return false;
+    const res = await fetch(`http://127.0.0.1:${rt.port}/v1/health`, { signal: AbortSignal.timeout(800) });
+    return (await res.json()).name === 'kittenvoice';
+  } catch {
+    return false;
+  }
+}
 
 const VERSION = JSON.parse(fs.readFileSync(path.join(APP_ROOT, 'package.json'), 'utf8')).version;
 
 earlySwitches(app);
+app.setName('KittenVoice');
 if (!app.requestSingleInstanceLock()) {
   app.quit();
   process.exit(0);
 }
-app.setName('KittenVoice');
 
 fs.mkdirSync(LOG_DIR, { recursive: true });
 const logStream = fs.createWriteStream(path.join(LOG_DIR, 'kittenvoice.log'), { flags: 'a' });
@@ -75,6 +86,7 @@ function onWidgetEvent(ch, p) {
     if (p.name === 'mode' && ['normal', 'mini', 'micro'].includes(p.arg)) actions.setMode(p.arg);
     if (p.name === 'settings') actions.openUi('settings');
     if (p.name === 'quit') actions.quit();
+    if (p.name === 'menu') Menu.buildFromTemplate(menuTemplate({ settings, service, actions })).popup({ window: widget.win });
   }
 }
 
@@ -161,6 +173,12 @@ app.whenReady().then(async () => {
     app.dock?.setIcon?.(nativeImage.createFromPath(path.join(APP_ROOT, 'assets', 'icon.png')));
   }
   fs.mkdirSync(HOME, { recursive: true });
+  // Backstop for the single-instance lock: if another KittenVoice already answers, leave it in charge.
+  if (await anotherInstanceRunning()) {
+    log('another KittenVoice is already running; exiting');
+    app.exit(0);
+    return;
+  }
   api = createServer({ service, actions, version: VERSION });
   const port = await api.listen(Number(process.env.KITTENVOICE_PORT) || DEFAULT_PORT);
   writeRuntime(RUNTIME_FILE, { port, pid: process.pid, version: VERSION, startedAt: new Date().toISOString(), appRoot: APP_ROOT });
@@ -172,5 +190,17 @@ app.whenReady().then(async () => {
   tray = createTray({ settings, service, actions });
   registerStopShortcut(settings.get().stopShortcut, () => service.stop());
   engine.start(settings.get().model);
+
+  // Release the speech engine's memory after a quiet spell; the next utterance wakes it (constitution VI).
+  let lastVoice = Date.now();
+  queue.on('start', () => (lastVoice = Date.now()));
+  queue.on('change', () => queue.active && (lastVoice = Date.now()));
+  setInterval(() => {
+    const mins = settings.get().engineIdleMinutes;
+    if (mins > 0 && engine.awake && !queue.active && Date.now() - lastVoice > mins * 60000) {
+      log(`engine idle for ${mins} min — releasing it`);
+      engine.sleep();
+    }
+  }, 30000).unref();
   if (process.argv.includes('--settings')) openSettingsWindow();
 });

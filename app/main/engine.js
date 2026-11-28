@@ -88,7 +88,7 @@ export class Engine extends EventEmitter {
       case 'hello':
         break;
       case 'loading':
-        this.#set({ state: this.state.model ? this.state.state : 'loading', loadingModel: m.model, detail: m.detail });
+        this.#set({ state: this.state.model ? this.state.state : 'loading', loadingModel: m.model, detail: m.detail, error: null });
         break;
       case 'ready':
         this.backoff = 1000;
@@ -122,9 +122,25 @@ export class Engine extends EventEmitter {
     this.#send({ op: 'load', model });
   }
 
+  /** Release the worker's memory; the next speak() wakes it up again. */
+  sleep() {
+    const p = this.proc;
+    if (!p) return;
+    this.proc = null;
+    try {
+      p.stdin.write('{"op":"quit"}\n');
+    } catch {}
+    setTimeout(() => p.kill(), 1500).unref?.();
+    this.#set({ state: 'sleeping', model: null, detail: null, loadingModel: null });
+  }
+
+  get awake() {
+    return !!this.proc;
+  }
+
   speak({ id, text, voice, speed, language }) {
     this.activeId = id;
-    if (this.state.state !== 'ready' && !this.state.model) {
+    if (!this.proc || (this.state.state !== 'ready' && !this.state.model)) {
       // Not ready yet: wait for readiness, then speak (unless cancelled meanwhile).
       const onState = (s) => {
         if (this.activeId !== id) return this.off('state', onState);

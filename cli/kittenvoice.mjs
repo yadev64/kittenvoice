@@ -142,7 +142,7 @@ async function main() {
 
     case 'start':
       if (await health()) return console.log('KittenVoice is already running.');
-      if (!launchApp()) die('Electron is missing. Run the installer (scripts/install.sh or scripts/install.ps1).', 2);
+      if (!electronBinary()) die('Electron is missing. Run the installer (scripts/install.sh or scripts/install.ps1).', 2);
       if (!(await ensureApp(90000))) die('Started, but the app did not answer. See ~/.kittenvoice/logs/.', 2);
       return console.log('KittenVoice is running.');
 

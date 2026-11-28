@@ -15,6 +15,10 @@ export function earlySwitches(app) {
   // Transparent windows on some Linux GPUs need this to avoid black backgrounds.
   if (isLinux) app.commandLine.appendSwitch('enable-transparent-visuals');
   app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
+  // Keep the footprint small: no pre-spawned spare renderer, smaller JS heaps, fewer background services.
+  app.commandLine.appendSwitch('disable-features', 'SpareRendererForSitePerProcess,MediaRouter,DialMediaRouteProvider,AutofillServerCommunication,OptimizationHints,Translate');
+  app.commandLine.appendSwitch('js-flags', '--max-old-space-size=128 --optimize-for-size');
+  app.commandLine.appendSwitch('disable-http-cache');
 }
 
 /** Keep the widget above everything, including full-screen apps where the OS allows it. */
