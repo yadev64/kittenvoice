@@ -157,6 +157,10 @@ function applySettings(s) {
   $('#model').value = known ? s.model : '__custom';
   $('#modelCustom').hidden = known;
   if (!known) $('#modelCustom').value = s.model;
+  $('#modelLicense').innerHTML =
+    s.model === 'KittenML/kitten-tts-2'
+      ? 'This model is under the <a href="https://huggingface.co/KittenML/kitten-tts-2/blob/main/LICENSE.md">Stellon Labs Community License</a>: free for research, non-commercial and limited commercial use (registration required; not above USD 1M revenue).'
+      : 'Models download from Hugging Face; each carries its own license (kitten-tts-2-nano: Apache-2.0).';
   $('#speed').value = s.speed;
   $('#speedOut').textContent = `${Number(s.speed).toFixed(2)}×`;
   $('#maxChars').value = s.maxChars;
