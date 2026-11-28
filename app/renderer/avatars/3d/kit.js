@@ -157,16 +157,17 @@ function blobShadow() {
  * { root: THREE.Object3D, update(rig, env, dt) } and should add body parts to `root`.
  * env = { THREE, accent: THREE.Color, variant, scene }
  */
-export function defineAvatar3D(meta, build) {
+export function defineAvatar3D(meta, build, style = {}) {
   return {
     ...meta,
     create(container, opts = {}) {
+      const isToon = !!style.toon;
       const variant = opts.variant || 'face';
       const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'low-power' });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setClearColor(0x000000, 0);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMapping = isToon ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.05;
       renderer.domElement.style.width = '100%';
       renderer.domElement.style.height = '100%';
@@ -184,17 +185,18 @@ export function defineAvatar3D(meta, build) {
       }
 
       const accent = new THREE.Color(opts.accent || '#38e1ff');
-      scene.add(new THREE.HemisphereLight('#dfe9ff', '#2a2440', 1.25));
-      const key = new THREE.DirectionalLight('#fff4e6', 2.2);
+      if (isToon) style.lights(scene);
+      else scene.add(new THREE.HemisphereLight('#dfe9ff', '#2a2440', 1.25));
+      const key = new THREE.DirectionalLight('#fff4e6', isToon ? 0 : 2.2);
       key.position.set(2.5, 3.5, 4);
       scene.add(key);
-      const fill = new THREE.DirectionalLight('#b8c8ff', 0.6);
+      const fill = new THREE.DirectionalLight('#b8c8ff', isToon ? 0 : 0.6);
       fill.position.set(-3, 0.5, 2);
       scene.add(fill);
-      const rim = new THREE.DirectionalLight(accent, 2.4);
+      const rim = new THREE.DirectionalLight(accent, isToon ? 0 : 2.4);
       rim.position.set(-1.5, 2, -3.5);
       scene.add(rim);
-      const rim2 = new THREE.DirectionalLight(accent, 1.4);
+      const rim2 = new THREE.DirectionalLight(accent, isToon ? 0 : 1.4);
       rim2.position.set(2.5, -0.5, -3);
       scene.add(rim2);
 
@@ -233,8 +235,10 @@ export function defineAvatar3D(meta, build) {
         resize: size,
         setAccent(hex) {
           accent.set(hex);
-          rim.color.set(hex);
-          rim2.color.set(hex);
+          if (!isToon) {
+            rim.color.set(hex);
+            rim2.color.set(hex);
+          }
           built.setAccent?.(hex);
         },
         dispose() {

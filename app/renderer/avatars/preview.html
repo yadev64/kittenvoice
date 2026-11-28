@@ -32,18 +32,28 @@ const variants = q.get('variant') ? [q.get('variant')] : ['face', 'full'];
 if (q.get('speak') === '0') document.getElementById('speak').checked = false;
 if (q.get('walk') === '1') document.getElementById('walk').checked = true;
 const grid = document.getElementById('grid');
+const bg = q.get('bg') === '1';
 const items = [];
+// ?states=1 pins expressions so mouth/eye shapes can be reviewed deterministically.
+const STATES = {
+  rest: {}, ah: { mouthOpen: 0.9, mouthWide: 0.5, speaking: true }, ee: { mouthOpen: 0.45, mouthWide: 1, speaking: true },
+  oo: { mouthOpen: 0.6, mouthWide: 0, speaking: true }, blink: { blink: 1 }, half: { blink: 0.5 },
+  happy: { reaction: 'happy', reactionT: 0.5 }, surprised: { reaction: 'surprised', reactionT: 0.5 },
+  look: { lookX: -0.9, lookY: 0.4 },
+};
+const stateList = q.get('states') ? Object.keys(STATES) : [null];
 for (const a of AVATARS.filter((a) => !only || a.id === only)) {
-  for (const style of styles) for (const variant of variants) {
+  for (const style of styles) for (const variant of variants) for (const st of stateList) {
     const cell = document.createElement('div');
     cell.className = 'cell';
-    cell.innerHTML = `<div class="stage"></div><div class="label">${a.id} · ${style} · ${variant}</div>`;
+    if (bg) cell.style.background = `linear-gradient(160deg, ${a.theme?.bg?.[0] || '#223'}, ${a.theme?.bg?.[1] || '#112'})`;
+    cell.innerHTML = `<div class="stage"></div><div class="label">${a.id} · ${style} · ${variant}${st ? ' · ' + st : ''}</div>`;
     grid.appendChild(cell);
     const stage = cell.querySelector('.stage');
     try {
       const mod = await loadAvatar(a.id, style);
       const inst = mod.create(stage, { accent: q.get('accent') || '#38e1ff', variant });
-      items.push({ inst, rig: createRig(), stage });
+      items.push({ inst, rig: createRig(), stage, pin: st && STATES[st] });
     } catch (e) {
       cell.querySelector('.label').textContent += ' — ERROR ' + e.message;
       console.error(e);
@@ -67,7 +77,8 @@ function frame(now) {
       gaze = { x: (mouse.x - (r.left + r.width / 2)) / 300, y: (mouse.y - (r.top + r.height / 2)) / 300 };
     }
     const v = fakeVoice(it.rig.time);
-    stepRig(it.rig, dt, { rms: speaking ? v.rms : 0, centroid: v.centroid, speaking, gaze, walking, facing: 1 });
+    stepRig(it.rig, dt, { rms: speaking && !it.pin ? v.rms : 0, centroid: v.centroid, speaking: speaking && !it.pin, gaze, walking, facing: 1 });
+    if (it.pin) Object.assign(it.rig, { mouthOpen: 0, mouthWide: 0.5, blink: 0, lookX: 0, lookY: 0, reaction: null, reactionT: 0, bob: 0, level: it.pin.speaking ? 0.5 : 0 }, it.pin);
     it.inst.update(it.rig, dt);
   }
   requestAnimationFrame(frame);
