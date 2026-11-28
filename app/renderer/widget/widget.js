@@ -123,7 +123,7 @@ function engineStatus(e) {
 function renderHistory(history = []) {
   const ol = $('#history');
   ol.replaceChildren(
-    ...history.slice(0, 3).map((h) => {
+    ...history.slice(0, 2).map((h) => {
       const li = document.createElement('li');
       li.style.setProperty('--c', h.session?.color || 'var(--accent)');
       const d = document.createElement('span');
