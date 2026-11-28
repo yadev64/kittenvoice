@@ -23,7 +23,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @keyframes pulse { 50% { opacity: 0.35; } }
 .hero { position: relative; aspect-ratio: 1; border-radius: 22px; background: linear-gradient(160deg, var(--hero1, #223), var(--hero2, #112)); border: 1px solid var(--line); overflow: hidden; transition: background 0.3s; }
 .hero-avatar { position: absolute; inset: 6%; }
-.hero-name { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font: 600 11px var(--mono); letter-spacing: 0.15em; color: var(--hero-ink, var(--dim)); opacity: 0.75; text-transform: uppercase; }
+.hero-name { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); padding: 3px 10px; border-radius: 999px; background: rgba(10, 12, 24, 0.45); backdrop-filter: blur(6px); font: 600 10px var(--mono); letter-spacing: 0.15em; color: #fff; text-transform: uppercase; white-space: nowrap; }
 nav { display: flex; flex-direction: column; gap: 2px; }
 nav a { text-decoration: none; color: var(--dim); padding: 8px 12px; border-radius: 10px; transition: background 0.15s, color 0.15s; }
 nav a:hover { color: var(--ink); background: rgba(255,255,255,0.03); }

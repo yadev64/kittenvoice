@@ -1,322 +1,282 @@
-import { defineAvatar2D, applyBody, eye, softShadow, halo, bodyFill, shade, hexA, clamp, lerp } from './kit.js';
+// Buddy — anime chibi kid sidekick: big round head, glossy chestnut hair with swept bangs and a bouncy ahoge,
+// huge violet-blue eyes, tiny smile, purple hoodie. The face is shared with the 3D Buddy's face decal.
+import { defineAvatar2D } from './kit.js';
+import { drawFace, drawBrows, expression } from '../anime/face.js';
+import { silhouette, celShadow, ellipse, pose, groundShadow } from '../anime/draw2d.js';
 
-// Buddy: a friendly stylised cartoon person — warm skin, dark wavy quiff, round accent-rimmed glasses, hoodie.
-const C = {
-  skin: '#d89a6e', blush: '#e8806a', hair: '#2b1c17', iris: '#6b4226', lip: '#a4524a', mouth: '#4a141c',
-  tongue: '#e0646f', hoodie: '#4f63c9', jeans: '#2c3654', shoe: '#f3f1ee', sole: '#d9d4cc',
+export const C = {
+  skin: '#ffe0cc',
+  skinShade: '#f7c3ab',
+  skinLine: '#b0705a',
+  hair: '#6b3f33',
+  hairShade: '#542f28',
+  hairHi: '#93604c',
+  hairLine: '#38201b',
+  eye: '#6a63ff',
+  lash: '#3a2024',
+  brow: '#5a332b',
+  blush: '#ff8fa3',
+  hoodie: '#7b6cff',
+  hoodieShade: '#6656e6',
+  hoodieLine: '#3f3592',
+  string: '#fff6fb',
+  pants: '#3b3d6b',
+  pantsLine: '#22234a',
+  shoe: '#ffffff',
+  sole: '#ffb3c8',
 };
 
-const ease = (t) => Math.sin(Math.PI * clamp(t));
-const ell = (ctx, fill, x, y, rx, ry, rot = 0) => {
-  ctx.fillStyle = fill;
-  ctx.beginPath();
-  ctx.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2);
-  ctx.fill();
-};
-/** Set a round pen and begin a new path. */
-const pen = (ctx, color, w) => {
-  ctx.strokeStyle = color;
-  ctx.lineWidth = w;
-  ctx.lineCap = 'round';
-  ctx.beginPath();
-};
-
-/** The head, drawn around (0,0); ~60 units in radius (hair reaches y≈-84, chin y≈64). */
-function head(ctx, rig, accent) {
-  const { lookX, lookY, time } = rig;
-  const surprised = rig.reaction === 'surprised' ? ease(rig.reactionT) : 0;
-  const happy = rig.reaction === 'happy' ? ease(rig.reactionT * 1.15) : 0;
-  const px = lookX * 3; // the face shifts a touch toward the gaze for a "turn" feel
-  const py = lookY * 2;
-
-  // back hair (behind ears and head)
-  ctx.fillStyle = shade(C.hair, -0.04);
-  ctx.beginPath();
-  ctx.ellipse(0, -22, 66, 58, 0, Math.PI * 0.92, Math.PI * 2.08);
-  ctx.fill();
-
-  // ears
-  for (const s of [-1, 1]) {
-    ell(ctx, shade(C.skin, -0.04), s * 58 + px * 0.3, 8, 11, 15, s * 0.15);
-    ell(ctx, shade(C.skin, -0.14), s * 60 + px * 0.3, 9, 5, 9, s * 0.15);
-  }
-
-  // head shape: broad cheeks, soft chin
-  const sg = ctx.createRadialGradient(-16 + px, -20 + py, 10, 0, 0, 78);
-  sg.addColorStop(0, shade(C.skin, 0.1));
-  sg.addColorStop(0.65, C.skin);
-  sg.addColorStop(1, shade(C.skin, -0.12));
-  ctx.fillStyle = sg;
-  ctx.beginPath();
-  ctx.moveTo(0, -66);
-  ctx.bezierCurveTo(38, -66, 60, -42, 60, -4);
-  ctx.bezierCurveTo(60, 32, 36, 64, 0, 64);
-  ctx.bezierCurveTo(-36, 64, -60, 32, -60, -4);
-  ctx.bezierCurveTo(-60, -42, -38, -66, 0, -66);
-  ctx.fill();
-
-  // cheeks
-  for (const s of [-1, 1]) {
-    const g = ctx.createRadialGradient(s * 36 + px, 26 + py - happy * 3, 0, s * 36 + px, 26 + py - happy * 3, 14);
-    g.addColorStop(0, hexA(C.blush, 0.38 + happy * 0.25));
-    g.addColorStop(1, hexA(C.blush, 0));
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(s * 36 + px, 26 + py - happy * 3, 14, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  // eyes (smile-arcs when happy)
-  const er = 14 + surprised * 2;
-  for (const s of [-1, 1]) {
-    const ex = s * 22 + px;
-    const ey = 4 + py;
-    if (happy > 0.35) {
-      pen(ctx, '#2a1712', 4);
-      ctx.arc(ex, ey + 6, 10, Math.PI * 1.15, Math.PI * 1.85);
+// Face spec in the 200×200 box, head centred at (100, 100) with radius ~62 (shared with the 3D face decal).
+export function faceSpec(cx, cy, k = 1) {
+  return {
+    cx,
+    cy,
+    eye: { dx: 27 * k, y: 7 * k, w: 29 * k, h: 35 * k, iris: C.eye, lash: C.lash },
+    brow: { y: -23 * k, w: 17 * k, color: C.brow, thick: 2.6 * k },
+    mouth: { y: 36 * k, w: 22 * k, style: 'smile', line: C.skinLine, color: '#8a2a3c', tongue: '#ff8fa3' },
+    blush: { dx: 41 * k, y: 26 * k, rx: 11 * k, color: C.blush },
+    nose(ctx) {
+      ctx.strokeStyle = C.skinLine;
+      ctx.lineWidth = 1.6 * k;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cx + 0.5 * k, cy + 22 * k);
+      ctx.lineTo(cx - 1.5 * k, cy + 25 * k);
       ctx.stroke();
-    } else {
-      eye(ctx, ex, ey, {
-        r: er, squashY: 1.1, iris: C.iris, irisR: 0.76, pupilR: 0.5 - surprised * 0.14,
-        lookX, lookY, blink: rig.blink, lid: C.skin, outline: hexA('#3a2018', 0.55), outlineW: 1.4,
-      });
-      // upper lash line
-      const ly = ey - er * 1.1 + rig.blink * er * 2.1;
-      pen(ctx, '#2a1712', 2.6);
-      ctx.moveTo(ex - er * 0.95, ly + er * 0.45);
-      ctx.quadraticCurveTo(ex, ly - 2, ex + er * 0.95, ly + er * 0.45);
-      ctx.stroke();
-    }
+    },
+  };
+}
+
+/** Everything painted on the face: blush, eyes, brows, nose, mouth (also the 3D decal). */
+export function paintFace(ctx, rig, cx, cy, k) {
+  drawFace(ctx, rig, faceSpec(cx, cy, k));
+}
+
+// ── head pieces (all relative to the head centre and scale k) ────────────
+const skull = (cx, cy, k) => (c) => {
+  c.moveTo(cx, cy - 62 * k);
+  c.bezierCurveTo(cx + 40 * k, cy - 62 * k, cx + 62 * k, cy - 36 * k, cx + 61 * k, cy + 2 * k);
+  c.bezierCurveTo(cx + 60 * k, cy + 34 * k, cx + 36 * k, cy + 58 * k, cx, cy + 59 * k);
+  c.bezierCurveTo(cx - 36 * k, cy + 58 * k, cx - 60 * k, cy + 34 * k, cx - 61 * k, cy + 2 * k);
+  c.bezierCurveTo(cx - 62 * k, cy - 36 * k, cx - 40 * k, cy - 62 * k, cx, cy - 62 * k);
+  c.closePath();
+};
+
+// Bang lock tips and the notches between them (side-swept to the left), right → left.
+const BANGS = [
+  [60, -20], [55, -2], [46, -34], [27, -17], [18, -42], [0, -21], [-6, -44], [-25, -15], [-30, -38], [-50, -4], [-60, -20],
+];
+
+const fringe = (cx, cy, k, sway) => (c) => {
+  const P = (x, y) => [cx + x * k, cy + y * k];
+  // outer crown arc, left → right, slightly bigger than the skull
+  c.moveTo(...P(-60, -20));
+  c.bezierCurveTo(...P(-70, -56), ...P(-42, -80), ...P(0, -80));
+  c.bezierCurveTo(...P(42, -80), ...P(70, -56), ...P(60, -20));
+  // zig-zag lower edge, right → left: curved strokes down to each tip, straighter strokes back up
+  for (let i = 1; i < BANGS.length; i++) {
+    const [x0, y0] = BANGS[i - 1];
+    const [x1, y1] = BANGS[i];
+    const tip = i % 2 === 1;
+    const sx = tip ? sway * (1 - Math.abs(x1) / 80) : 0;
+    if (tip) c.quadraticCurveTo(...P(x0 - 2, (y0 + y1) / 2 + 6), ...P(x1 + sx, y1));
+    else c.quadraticCurveTo(...P((x0 + x1) / 2 + 3, (y0 + y1) / 2), ...P(x1, y1));
   }
+  c.closePath();
+};
 
-  // round glasses with an accent rim
-  ctx.lineWidth = 2.6;
-  ctx.strokeStyle = shade(accent, -0.22);
-  for (const s of [-1, 1]) {
-    ctx.fillStyle = 'rgba(200,230,255,0.08)';
-    ctx.beginPath();
-    ctx.arc(s * 22 + px, 5 + py, 19, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    pen(ctx, 'rgba(255,255,255,0.35)', 2);
-    ctx.arc(s * 22 + px, 5 + py, 14, Math.PI * 1.15, Math.PI * 1.4);
-    ctx.stroke();
-    pen(ctx, shade(accent, -0.22), 2.6); // temple arm to the ear
-    ctx.moveTo(s * 41 + px, 2 + py);
-    ctx.lineTo(s * 57 + px * 0.3, -2);
-    ctx.stroke();
-  }
-  ctx.beginPath();
-  ctx.moveTo(-4 + px, 2 + py);
-  ctx.quadraticCurveTo(px, -2 + py, 4 + px, 2 + py);
-  ctx.stroke();
+const sideLock = (cx, cy, k, s, sway) => (c) => {
+  const P = (x, y) => [cx + s * x * k, cy + y * k];
+  c.moveTo(...P(54, -34));
+  c.quadraticCurveTo(...P(70, 4), ...P(58 + sway * 0.5, 50));
+  c.quadraticCurveTo(...P(52, 22), ...P(42, 0));
+  c.closePath();
+};
 
-  // brows: rise with emphasis and surprise
-  for (const s of [-1, 1]) {
-    const lift = rig.level * 4 + surprised * 9 + happy * 3 + Math.max(0, Math.sin(time * 0.7)) ** 8 * 2;
-    const inner = rig.level * 3 + surprised * 2; // inner ends lift: eager, never cross
-    pen(ctx, C.hair, 5.5);
-    ctx.moveTo(s * 11 + px, -27 + py - lift - inner);
-    ctx.quadraticCurveTo(s * 22 + px, -33 + py - lift - inner * 0.5, s * 35 + px, -27 + py - lift * 0.8);
-    ctx.stroke();
-  }
-
-  // nose
-  ell(ctx, shade(C.skin, -0.1), px * 1.3, 24 + py, 7, 5);
-  ell(ctx, shade(C.skin, 0.12), -2 + px * 1.3, 22 + py, 2.6, 1.8, -0.3);
-
-  // mouth: wide = "ee" (teeth, flat), narrow+open = "oh" (round)
-  let open = clamp(rig.mouthOpen);
-  let wide = clamp(rig.mouthWide);
-  open = Math.max(open, surprised * 0.7, happy * 0.35);
-  wide = lerp(wide, 0, surprised);
-  wide = lerp(wide, 0.85, happy);
-  const smile = 0.5 + happy * 0.6 - surprised * 0.6;
-  const mx = px * 1.1;
-  const my = 41 + py;
-  const hw = 11 + wide * 11 - open * (1.5 - wide);
-  const h = open * (15 + 5 * (1 - wide));
-  const lc = smile * 4; // how far the corners curl up
+function ahoge(ctx, rig, cx, cy, k) {
+  const ex = expression(rig);
+  const bounce = Math.sin(rig.time * 2.1) * 0.08 + ex.level * Math.sin(rig.time * 15) * 0.22 + ex.surprised * 0.35 - ex.happy * 0.15;
   ctx.save();
-  ctx.translate(mx, my);
-  if (h < 1.8) {
-    pen(ctx, C.lip, 2.8);
-    ctx.moveTo(-hw, -lc);
-    ctx.quadraticCurveTo(0, lc * 1.4, hw, -lc);
-    ctx.stroke();
-  } else {
-    ctx.beginPath();
-    ctx.moveTo(-hw, -lc);
-    ctx.bezierCurveTo(-hw * 0.6, -h * 0.35 - 1, hw * 0.6, -h * 0.35 - 1, hw, -lc);
-    ctx.bezierCurveTo(hw * 0.95, h * 0.95 + lc * 0.4, -hw * 0.95, h * 0.95 + lc * 0.4, -hw, -lc);
-    ctx.closePath();
-    ctx.fillStyle = C.mouth;
-    ctx.fill();
+  ctx.translate(cx + 6 * k, cy - 76 * k);
+  ctx.rotate(bounce);
+  const strand = (c) => {
+    c.moveTo(-4 * k, 4 * k);
+    c.bezierCurveTo(-8 * k, -18 * k, 4 * k, -30 * k, 20 * k, -28 * k);
+    c.bezierCurveTo(10 * k, -24 * k, 2 * k, -14 * k, 4 * k, 4 * k);
+    c.closePath();
+  };
+  silhouette(ctx, [strand], C.hair, C.hairLine, 1.8 * k);
+  ctx.restore();
+}
+
+function head(ctx, rig, cx, cy, k) {
+  const sway = Math.sin(rig.time * 1.6) * 2.2 + Math.sin(rig.walkPhase) * 2 * rig.walking;
+  const hairLw = 2.4 * k;
+  // back hair (short bob behind the head)
+  const back = (c) => {
+    const P = (x, y) => [cx + x * k, cy + y * k];
+    c.moveTo(...P(-68, -6));
+    c.bezierCurveTo(...P(-74, -64), ...P(74, -64), ...P(68, -6));
+    c.quadraticCurveTo(...P(76, 18), ...P(76 + sway * 0.3, 42));
+    c.quadraticCurveTo(...P(66, 34), ...P(60, 30));
+    c.quadraticCurveTo(...P(62, 46), ...P(54 + sway * 0.3, 56));
+    c.quadraticCurveTo(...P(44, 40), ...P(30, 36));
+    c.lineTo(...P(-30, 36));
+    c.quadraticCurveTo(...P(-44, 40), ...P(-54 + sway * 0.3, 56));
+    c.quadraticCurveTo(...P(-62, 46), ...P(-60, 30));
+    c.quadraticCurveTo(...P(-66, 34), ...P(-76 + sway * 0.3, 42));
+    c.quadraticCurveTo(...P(-76, 18), ...P(-68, -6));
+    c.closePath();
+  };
+  silhouette(ctx, [back], C.hairShade, C.hairLine, hairLw);
+  ahoge(ctx, rig, cx, cy, k);
+  // face
+  const face = skull(cx, cy, k);
+  silhouette(ctx, [face], C.skin, C.skinLine, 2.4 * k);
+  // cel shadow cast by the hair along the hairline
+  ctx.save();
+  ctx.beginPath();
+  face(ctx);
+  ctx.clip();
+  ctx.translate(0, 7 * k);
+  ctx.fillStyle = C.skinShade;
+  ctx.beginPath();
+  fringe(cx, cy, k, sway)(ctx);
+  ctx.fill();
+  ctx.restore();
+  paintFace(ctx, rig, cx, cy, k);
+  // front hair: fringe + side locks as one silhouette
+  const front = [fringe(cx, cy, k, sway), sideLock(cx, cy, k, -1, sway), sideLock(cx, cy, k, 1, -sway)];
+  silhouette(ctx, front, C.hair, C.hairLine, hairLw);
+  celShadow(ctx, front[0], C.hairShade, -8 * k, -9 * k);
+  // glossy "angel ring": little leaf-shaped highlights along the crown
+  ctx.fillStyle = C.hairHi;
+  for (const [x, y, r] of [[-38, -52, -0.7], [-16, -63, -0.25], [8, -65, 0.12], [30, -58, 0.5]]) {
     ctx.save();
-    ctx.clip();
-    ctx.fillStyle = '#fbf7f2';
-    ctx.fillRect(-hw, -h * 0.35 - 3, hw * 2, 3.5 + wide * 3);
-    if (wide > 0.55) ctx.fillRect(-hw, h * 0.75 - (wide - 0.55) * 6, hw * 2, 6);
-    ell(ctx, C.tongue, 0, h * 0.8, hw * 0.62, Math.max(2, h * 0.38));
+    ctx.translate(cx + x * k, cy + y * k);
+    ctx.rotate(r);
+    ctx.beginPath();
+    ctx.moveTo(-10 * k, 0);
+    ctx.quadraticCurveTo(0, -6 * k, 10 * k, 0);
+    ctx.quadraticCurveTo(0, 3 * k, -10 * k, 0);
+    ctx.fill();
     ctx.restore();
-    ctx.strokeStyle = C.lip;
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    // lower-lip sheen
-    pen(ctx, hexA('#ffd2c4', 0.45), 1.5);
-    ctx.moveTo(-hw * 0.35, h * 0.95 + 3);
-    ctx.quadraticCurveTo(0, h * 0.95 + 4.5, hw * 0.35, h * 0.95 + 3);
+  }
+  // anime brows read through the fringe
+  drawBrows(ctx, cx, cy + 7 * k, faceSpec(cx, cy, k), expression(rig));
+}
+
+/** A round-capped limb with an outline (sleeves, legs). */
+function limb(ctx, x1, y1, x2, y2, w, fill, line, lw = 2.2) {
+  ctx.save();
+  ctx.lineCap = 'round';
+  for (const [col, ww] of [[line, w + lw * 2], [fill, w]]) {
+    ctx.strokeStyle = col;
+    ctx.lineWidth = ww;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
     ctx.stroke();
   }
   ctx.restore();
-
-  // front hair: wavy hairline + a springy quiff
-  const sway = Math.sin(time * 2.2) * 1.2 + Math.sin(rig.walkPhase * 2) * 2 * rig.walking;
-  ctx.fillStyle = bodyFill(ctx, C.hair, -90, -10, 0.08, -0.04);
-  ctx.beginPath();
-  ctx.moveTo(-61, 2);
-  ctx.bezierCurveTo(-66, -46, -40, -78, 2, -78);
-  ctx.bezierCurveTo(42, -78, 66, -54, 61, 0);
-  ctx.quadraticCurveTo(56, -22, 50, -30);
-  ctx.quadraticCurveTo(38, -40, 22, -38);
-  ctx.quadraticCurveTo(8, -36, -2, -46);
-  ctx.quadraticCurveTo(-18, -34, -36, -36);
-  ctx.quadraticCurveTo(-52, -32, -61, 2);
-  ctx.fill();
-  ctx.beginPath(); // quiff
-  ctx.moveTo(-30, -66);
-  ctx.bezierCurveTo(-24, -94 + sway, 34, -102 + sway, 52, -70 + sway * 0.5);
-  ctx.bezierCurveTo(38, -80 + sway, 14, -80, 2, -70);
-  ctx.closePath();
-  ctx.fill();
-  for (const [x0, y0, x1, y1, cx, cy] of [[-34, -60, 14, -84, -16, -82], [-10, -56, 34, -80, 8, -78], [-50, -38, -28, -66, -48, -58], [30, -48, 52, -42, 46, -54]]) {
-    pen(ctx, hexA('#8a6a5c', 0.55), 2.4);
-    ctx.moveTo(x0, y0);
-    ctx.quadraticCurveTo(cx, cy + sway * 0.5, x1, y1 + sway * 0.5);
-    ctx.stroke();
-  }
 }
 
-function hoodieTop(ctx, accent, y, w, h) {
-  ctx.fillStyle = bodyFill(ctx, C.hoodie, y, y + h, 0.1, -0.14);
-  ctx.beginPath();
-  ctx.moveTo(-w, y + h);
-  ctx.bezierCurveTo(-w, y + h * 0.2, -w * 0.6, y, 0, y);
-  ctx.bezierCurveTo(w * 0.6, y, w, y + h * 0.2, w, y + h);
-  ctx.closePath();
-  ctx.fill();
-  // hood collar around the neck
-  ell(ctx, shade(C.hoodie, -0.12), 0, y + 4, w * 0.42, h * 0.2);
-  ell(ctx, shade(C.skin, -0.16), 0, y + 2, w * 0.25, h * 0.11);
-  // drawstrings
+function drawstrings(ctx, x, y, len, k = 1) {
+  ctx.strokeStyle = C.string;
+  ctx.lineCap = 'round';
+  ctx.lineWidth = 2.2 * k;
   for (const s of [-1, 1]) {
-    pen(ctx, accent, 2.2);
-    ctx.moveTo(s * w * 0.18, y + h * 0.22);
-    ctx.lineTo(s * w * 0.2, y + h * 0.55);
-    ctx.stroke();
-    ctx.fillStyle = shade(accent, 0.15);
     ctx.beginPath();
-    ctx.arc(s * w * 0.2, y + h * 0.58, 2.2, 0, Math.PI * 2);
-    ctx.fill();
-  }
-}
-
-function sneakerLegs(ctx, rig, accent) {
-  for (const side of [-1, 1]) {
-    const ph = rig.walkPhase + (side > 0 ? Math.PI : 0);
-    const swing = Math.sin(ph) * 8 * rig.walking;
-    const lift = Math.max(0, Math.cos(ph)) * 5 * rig.walking;
-    const hx = 100 + side * 10;
-    const fx = hx + swing;
-    const fy = 182 - lift;
-    pen(ctx, C.jeans, 11);
-    ctx.moveTo(hx, 164);
-    ctx.lineTo(fx, fy - 2);
+    ctx.moveTo(x + s * 7 * k, y);
+    ctx.quadraticCurveTo(x + s * 8 * k, y + len * 0.6, x + s * 6 * k, y + len);
     ctx.stroke();
-    ell(ctx, C.sole, fx + 3, fy + 5, 10, 3.2);
-    ctx.fillStyle = C.shoe;
+    ctx.fillStyle = C.string;
     ctx.beginPath();
-    ctx.ellipse(fx + 3, fy + 2, 9.5, 5.5, 0, Math.PI, Math.PI * 2);
-    ctx.lineTo(fx + 12.5, fy + 4);
-    ctx.lineTo(fx - 6.5, fy + 4);
+    ctx.roundRect(x + s * 6 * k - 1.8 * k, y + len - 1, 3.6 * k, 5 * k, 1.5 * k);
     ctx.fill();
-    pen(ctx, accent, 1.8);
-    ctx.moveTo(fx - 2, fy + 1);
-    ctx.quadraticCurveTo(fx + 4, fy - 2, fx + 8, fy + 2);
-    ctx.stroke();
   }
 }
 
 export default defineAvatar2D(
-  { id: 'buddy', name: 'Buddy', tagline: 'Friendly cartoon face', palette: { primary: C.skin, secondary: C.hoodie, eye: C.iris } },
-  (ctx, rig, env) => {
-    const { variant } = env;
-    const accent = /^#[0-9a-f]{6}$/i.test(env.accent) ? env.accent : '#38e1ff'; // shade() needs #rrggbb
-    const full = variant === 'full';
-    const tilt = Math.sin(rig.time * 1.1) * 0.03 + (rig.speaking ? Math.sin(rig.time * 4.3) * 0.02 * rig.level : 0) + rig.lookX * 0.04;
-    if (!full) {
-      halo(ctx, 100, 100, 84, accent, rig.level);
-      applyBody(ctx, rig, { pivotX: 100, pivotY: 170, variant, bobAmp: 1.8 });
+  { id: 'buddy', name: 'Buddy', tagline: 'Friendly anime sidekick', palette: { primary: C.hoodie, secondary: C.hair, eye: C.eye } },
+  (ctx, rig, { variant }) => {
+    const tilt = Math.sin(rig.time * 1.3) * 0.035;
+    if (variant === 'full') {
+      groundShadow(ctx, 100, 192, 36);
+      pose(ctx, rig, { variant, pivotY: 190 });
+      // legs + sneakers
+      for (const s of [-1, 1]) {
+        const ph = rig.walkPhase + (s > 0 ? Math.PI : 0);
+        const sw = Math.sin(ph) * 6 * rig.walking;
+        const lift = Math.max(0, Math.cos(ph)) * 4 * rig.walking;
+        limb(ctx, 100 + s * 9, 160, 100 + s * 9 + sw, 180 - lift, 11, C.pants, C.pantsLine);
+        const shoe = ellipse(100 + s * 10 + sw + s * 1.5, 185 - lift, 9.5, 6);
+        silhouette(ctx, [shoe], C.shoe, C.hoodieLine, 2);
+        ctx.fillStyle = C.sole;
+        ctx.fillRect(100 + s * 10 + sw + s * 1.5 - 9, 187.5 - lift, 18, 2.5);
+      }
+      // arms (behind the torso's outline so they read as sleeves)
+      const arm = (s) => {
+        const sw = Math.sin(rig.walkPhase + (s > 0 ? 0 : Math.PI)) * 7 * rig.walking;
+        const wave = s > 0 ? rig.level * Math.sin(rig.time * 6) * 2 : 0;
+        return [100 + s * 22, 122, 100 + s * 30 + sw * 0.4, 148 + wave, sw];
+      };
+      for (const s of [-1, 1]) {
+        const [x1, y1, x2, y2] = arm(s);
+        limb(ctx, x1, y1, x2, y2, 12, C.hoodie, C.hoodieLine);
+      }
+      // torso
+      const torso = (c) => c.roundRect(76, 108, 48, 56, [16, 16, 10, 10]);
+      silhouette(ctx, [torso], C.hoodie, C.hoodieLine, 2.2);
+      celShadow(ctx, torso, C.hoodieShade, -7, -6);
+      // kangaroo pocket
+      ctx.strokeStyle = C.hoodieLine;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(86, 160);
+      ctx.lineTo(89, 144);
+      ctx.lineTo(111, 144);
+      ctx.lineTo(114, 160);
+      ctx.stroke();
+      // hood collar + drawstrings
+      silhouette(ctx, [ellipse(100, 110, 20, 8)], C.hoodieShade, C.hoodieLine, 1.8);
+      drawstrings(ctx, 100, 112, 18, 0.8);
+      // hands
+      for (const s of [-1, 1]) {
+        const [, , x2, y2] = arm(s);
+        silhouette(ctx, [ellipse(x2, y2 + 5, 5.5, 5.5)], C.skin, C.skinLine, 1.8);
+      }
       ctx.save();
-      ctx.translate(100, 0);
-      hoodieTop(ctx, accent, 154, 76, 56);
-      ctx.fillStyle = shade(C.skin, -0.08); // neck
-      ctx.fillRect(-15, 132, 30, 26);
-      ctx.restore();
-      ctx.translate(100, 90);
+      ctx.translate(100, 108);
       ctx.rotate(tilt);
-      ctx.scale(0.9, 0.9);
-      head(ctx, rig, accent);
+      ctx.translate(-100, -108);
+      head(ctx, rig, 100, 71, 0.62);
+      ctx.restore();
       return;
     }
-
-    softShadow(ctx, 100, 191, 34 - (rig.reaction === 'jump' ? 8 : 0));
-    applyBody(ctx, rig, { pivotX: 100, pivotY: 178, variant, bobAmp: 1.5 });
-    sneakerLegs(ctx, rig, accent);
-
-    // torso hoodie
+    // face variant: head and shoulders
+    pose(ctx, rig, { variant, pivotY: 200 });
+    const body = ellipse(100, 212, 62, 44);
+    silhouette(ctx, [body], C.hoodie, C.hoodieLine, 2.6);
+    celShadow(ctx, body, C.hoodieShade, -9, -8);
+    // hood collar around the neck
+    silhouette(ctx, [ellipse(100, 167, 34, 12)], C.hoodieShade, C.hoodieLine, 2.2);
+    // neck with the chin's shadow
+    const neck = (c) => c.roundRect(88, 146, 24, 28, 9);
+    silhouette(ctx, [neck], C.skin, C.skinLine, 2);
     ctx.save();
-    ctx.translate(100, 0);
-    ctx.fillStyle = bodyFill(ctx, C.hoodie, 124, 170, 0.1, -0.16);
     ctx.beginPath();
-    ctx.moveTo(-18, 128);
-    ctx.bezierCurveTo(-27, 132, -27, 160, -22, 168);
-    ctx.quadraticCurveTo(0, 173, 22, 168);
-    ctx.bezierCurveTo(27, 160, 27, 132, 18, 128);
-    ctx.quadraticCurveTo(0, 122, -18, 128);
-    ctx.fill();
-    ctx.fillStyle = shade(C.hoodie, -0.15); // ribbed hem
-    ctx.fillRect(-22, 164, 44, 4);
-    pen(ctx, shade(C.hoodie, -0.12), 1.4); // kangaroo pocket seam
-    ctx.moveTo(-13, 162);
-    ctx.quadraticCurveTo(-11, 152, -8, 151);
-    ctx.lineTo(8, 151);
-    ctx.quadraticCurveTo(11, 152, 13, 162);
-    ctx.stroke();
-    hoodieTop(ctx, accent, 124, 26, 22);
+    neck(ctx);
+    ctx.clip();
+    ctx.fillStyle = C.skinShade;
+    ctx.fillRect(85, 140, 30, 24);
     ctx.restore();
-
-    // arms swing opposite the legs
-    for (const side of [-1, 1]) {
-      const sw = Math.sin(rig.walkPhase + (side > 0 ? 0 : Math.PI)) * 0.5 * rig.walking;
-      const wave = rig.reaction === 'happy' && side > 0 ? -2.2 + Math.sin(rig.time * 18) * 0.3 : 0;
-      ctx.save();
-      ctx.translate(100 + side * 21, 133);
-      ctx.rotate(-side * 0.38 + sw + wave * side);
-      for (const [c, w] of [[shade(C.hoodie, -0.2), 12.5], [shade(C.hoodie, -0.04), 10]]) {
-        pen(ctx, c, w);
-        ctx.moveTo(0, 0);
-        ctx.lineTo(0, 20);
-        ctx.stroke();
-      }
-      ell(ctx, C.skin, 0, 26, 5.5, 5.5);
-      ctx.restore();
-    }
-
-    // big head
-    ctx.translate(100, 80);
-    ctx.rotate(tilt + Math.sin(rig.walkPhase) * 0.04 * rig.walking);
-    ctx.scale(0.62, 0.62);
-    head(ctx, rig, accent);
+    drawstrings(ctx, 100, 171, 24);
+    ctx.save();
+    ctx.translate(100, 100);
+    ctx.rotate(tilt + rig.lookX * 0.05);
+    ctx.translate(-100, -100);
+    head(ctx, rig, 100, 105, 0.9);
+    ctx.restore();
   },
 );

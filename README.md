@@ -11,13 +11,15 @@ When your agent finishes a turn, KittenVoice reads the spoken part of its reply 
 blocks, tables, links or file paths. A character on your screen talks it out with its mouth in sync with the
 audio and shows **which session is talking**. Type your next prompt and it stops at once.
 
-- 🦉 **Six characters, 2D or 3D**: Owl, Kitten, Robot, Magic Orb, Dog, and Buddy (a friendly cartoon face).
+- 🐱 **Six characters, 2D or 3D**: Kitten, Owl, Dog and Buddy in a clean anime style (the 3D models are cel-shaded with painted anime faces), plus a chrome Robot and a Jarvis-style Magic Orb.
+- 🎨 **Backgrounds that match the character**: each one has its own soft gradient. The Magic Orb gets the full Jarvis HUD.
 - 🗣 **Real lip-sync**: the mouth follows the live audio (loudness opens it, the vowel brightness sets its width).
 - 🧭 **Session-aware**: every voice carries a colour-coded label like `Claude Code · my-api` or `OpenCode · Fix login bug`. Several sessions queue politely instead of talking over each other.
 - 🪟 **Three modes**:
-  - **Normal**: a HUD panel with arc-reactor rings, live captions, history and controls.
+  - **Normal**: a floating panel with live captions, history and controls (stop, mute, modes, settings, quit).
   - **Mini**: a small bubble with a session badge.
   - **Micro**: the character lives on your taskbar. It walks back and forth, notices your mouse, chases it and pounces, reacts when you click it, and stops to talk when an agent speaks.
+- 🪶 **Light on memory**: about 210 MB while quiet, about 440 MB while the voice engine is loaded (macOS physical footprint). The engine releases itself after 15 quiet minutes and wakes on the next reply.
 - 🔒 **Local and private**: speech runs on your CPU. The API listens on `127.0.0.1` only and refuses browser requests.
 - 🖥 **macOS, Windows and Linux**: one Electron app with the same behaviour everywhere.
 - 🎛 **Settings**: pick the model, language, voice and speed, then hit **Test**. Also: accent colour, stop shortcut, launch at login, and per-agent switches.
@@ -59,7 +61,7 @@ See [INSTALL.md](INSTALL.md) for details and troubleshooting.
 | `kittenvoice status` · `doctor` | What's running, and what's missing |
 | `kittenvoice install-hooks` / `uninstall-hooks` | Connect or disconnect Claude Code and OpenCode |
 
-In the widget: drag it anywhere, click the character to poke it, and double-click the Mini bubble to expand it.
+In the widget: drag it anywhere, click the character to poke it, double-click the Mini bubble to expand it, and right-click for a menu (modes, mute, settings, quit).
 The tray / menu-bar icon has every option.
 
 ## How it works
