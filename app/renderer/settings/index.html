@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SyeA1k7upCtXTqVjD6SOKd2rIv48fWxEES8qE3L/kH4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<title>KittenVoice Settings</title>
+<script type="importmap">{ "imports": { "three": "../../../node_modules/three/build/three.module.js" } }</script>
+<link rel="stylesheet" href="settings.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="logo"><span class="pulse"></span>KITTENVOICE</div>
+    <div class="hero"><div class="hero-avatar" id="hero"></div><div class="hero-name" id="heroName"></div></div>
+    <nav>
+      <a href="#character" class="on">Character</a>
+      <a href="#voice">Voice</a>
+      <a href="#behaviour">Behaviour</a>
+      <a href="#agents">Agents</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="engine" id="engine"><span class="dot"></span><span class="txt">Engine…</span></div>
+  </aside>
+
+  <main>
+    <!-- CHARACTER -->
+    <section id="character" class="page on">
+      <h1>Character</h1>
+      <p class="sub">Pick who speaks for your agents. Click a card to try it on.</p>
+      <div class="seg" id="style">
+        <button data-v="3d">3D</button><button data-v="2d">2D</button>
+      </div>
+      <div class="gallery" id="gallery"></div>
+
+      <h2>Accent</h2>
+      <div class="swatches" id="accents"></div>
+
+      <h2>Widget mode</h2>
+      <div class="modes" id="modes">
+        <button data-v="normal"><b>Normal</b><span>Floating HUD panel with captions and history</span></button>
+        <button data-v="mini"><b>Mini</b><span>A small bubble with a session badge</span></button>
+        <button data-v="micro"><b>Micro</b><span>A pet that walks on your taskbar and chases the mouse</span></button>
+      </div>
+    </section>
+
+    <!-- VOICE -->
+    <section id="voice" class="page">
+      <h1>Voice</h1>
+      <p class="sub">KittenTTS runs entirely on this machine. Nothing you hear ever leaves it.</p>
+      <div class="row">
+        <label>Model</label>
+        <div class="ctl">
+          <select id="model">
+            <option value="KittenML/kitten-tts-2-nano">KittenTTS 2 nano · fastest (default)</option>
+            <option value="KittenML/kitten-tts-2-mini">KittenTTS 2 mini · richer</option>
+            <option value="KittenML/kitten-tts-2">KittenTTS 2 · best quality, slow on CPU</option>
+            <option value="KittenML/kitten-tts-mini-0.8">KittenTTS mini 0.8 · legacy</option>
+            <option value="KittenML/kitten-tts-nano-0.8">KittenTTS nano 0.8 · legacy</option>
+            <option value="__custom">Custom Hugging Face id…</option>
+          </select>
+          <input id="modelCustom" placeholder="org/model-id" hidden>
+          <div class="hint" id="modelState"></div>
+        </div>
+      </div>
+      <div class="row"><label>Language</label><div class="ctl"><select id="language"></select></div></div>
+      <div class="row"><label>Voice</label><div class="ctl"><div class="chips" id="voices"></div></div></div>
+      <div class="row"><label>Speed <output id="speedOut"></output></label><div class="ctl"><input type="range" id="speed" min="0.5" max="2" step="0.05"></div></div>
+      <div class="row"><label>Longest reply <output id="maxOut"></output></label><div class="ctl"><input type="range" id="maxChars" min="80" max="2000" step="20"><div class="hint">Longer agent replies are trimmed at a sentence boundary.</div></div></div>
+      <div class="test">
+        <textarea id="testText" rows="3">Good evening. I have finished the refactor, all tests pass, and the pull request is ready for your review.</textarea>
+        <div class="test-actions">
+          <button class="primary" id="testBtn"><svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg>Test voice</button>
+          <button id="stopBtn">Stop</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEHAVIOUR -->
+    <section id="behaviour" class="page">
+      <h1>Behaviour</h1>
+      <div class="toggle"><div><b>Greeting on launch</b><span>"Good evening. All systems online."</span></div><input type="checkbox" id="greeting"></div>
+      <div class="toggle"><div><b>Mute</b><span>Captions and lip-sync still show.</span></div><input type="checkbox" id="muted"></div>
+      <div class="toggle"><div><b>Micro pet chases the mouse</b><span>It turns, follows, and pounces when your pointer comes near.</span></div><input type="checkbox" id="microChase"></div>
+      <div class="row"><label>Pet walking speed <output id="microSpeedOut"></output></label><div class="ctl"><input type="range" id="microSpeed" min="0.3" max="2.5" step="0.1"></div></div>
+      <div class="toggle"><div><b>Launch at login</b><span>Start KittenVoice when you sign in.</span></div><input type="checkbox" id="launchAtLogin"></div>
+      <div class="row"><label>Stop shortcut</label><div class="ctl"><input id="stopShortcut" spellcheck="false"><div class="hint">Electron accelerator, e.g. CommandOrControl+Shift+. — works from any app.</div></div></div>
+    </section>
+
+    <!-- AGENTS -->
+    <section id="agents" class="page">
+      <h1>Agents</h1>
+      <p class="sub">Each agent's replies are spoken at the end of its turn; typing your next prompt silences it.</p>
+      <div class="agent" id="agentClaude"><div><b>Claude Code</b><span class="st"></span></div><input type="checkbox" data-agent="claude-code" title="Speak for Claude Code"></div>
+      <div class="agent" id="agentOpencode"><div><b>OpenCode</b><span class="st"></span></div><input type="checkbox" data-agent="opencode" title="Speak for OpenCode"></div>
+      <div class="agent"><div><b>CLI &amp; scripts</b><span class="st">kittenvoice say "Build finished"</span></div><input type="checkbox" data-agent="cli" title="Speak for the CLI"></div>
+      <div class="test-actions">
+        <button class="primary" id="installHooks">Install / repair integrations</button>
+        <button id="uninstallHooks">Remove integrations</button>
+      </div>
+      <div class="hint" id="hookMsg"></div>
+      <h2>From any terminal or agent</h2>
+      <pre>kittenvoice say --session build "Deploy finished"
+kittenvoice mode micro
+kittenvoice set avatar robot
+kittenvoice status</pre>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="page">
+      <h1>About</h1>
+      <p class="sub">KittenVoice <span id="ver"></span> — an open-source voice companion for coding agents, powered by <a href="https://github.com/KittenML/KittenTTS">KittenTTS</a>.</p>
+      <p>Source, issues and docs: <a href="https://github.com/yadev64/kittenvoice">github.com/yadev64/kittenvoice</a></p>
+      <p class="hint">Local API on 127.0.0.1 only · settings in ~/.kittenvoice/settings.json · logs in ~/.kittenvoice/logs</p>
+    </section>
+  </main>
+</div>
+<script type="module" src="settings.js"></script>
+</body>
+</html>

@@ -27,7 +27,7 @@ export default defineAvatar2D(
       ctx.save();
       ctx.translate(100 + s * 56, 112);
       ctx.rotate(s * (0.18 + flap));
-      ctx.fillStyle = bodyFill(ctx, shade(C.body, -0.04), -20, 75);
+      ctx.fillStyle = bodyFill(ctx, C.body, -20, 75, 0.02, -0.16);
       ctx.beginPath();
       ctx.ellipse(0, 28, 20, 46, 0, 0, Math.PI * 2);
       ctx.fill();

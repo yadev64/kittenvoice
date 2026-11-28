@@ -62,7 +62,12 @@ export function makeEye(o) {
   g.update = (lx, ly, blink) => {
     ball.rotation.y = clamp(lx, -1, 1) * 0.45;
     ball.rotation.x = -clamp(ly, -1, 1) * 0.35;
-    if (lid) lid.rotation.x = -1.25 + clamp(blink) * 2.75; // tilted back (open) → forward (closed)
+    const b = clamp(blink);
+    if (lid) {
+      lid.visible = b > 0.03; // hidden while open so it never bulges over the eye
+      lid.rotation.x = -1.6 + b * 3.1; // tucked back (open) → forward (closed)
+    }
+    hl.visible = b < 0.35;
   };
   g.pupil = pupil;
   g.update(0, 0, 0);

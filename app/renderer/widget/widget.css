@@ -4,8 +4,8 @@
   --session: var(--accent);
   --ink: #dff6ff;
   --ink-dim: rgba(223, 246, 255, 0.55);
-  --glass: rgba(6, 12, 22, 0.78);
-  --glass-hi: rgba(18, 34, 56, 0.72);
+  --glass: rgba(6, 12, 22, 0.9);
+  --glass-hi: rgba(16, 30, 50, 0.88);
   --line: rgba(var(--accent-rgb), 0.28);
   --mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, monospace;
   --sans: system-ui, -apple-system, 'Segoe UI', Roboto, Ubuntu, sans-serif;

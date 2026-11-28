@@ -70,7 +70,9 @@ export function hexA(hex, a) {
   return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
 }
 
+/** Lighten (+) or darken (−) a '#rrggbb' colour. Only accepts hex input. */
 export function shade(hex, amt) {
+  if (!/^#[0-9a-f]{6}$/i.test(hex)) throw new Error(`shade() needs #rrggbb, got ${hex}`);
   const n = parseInt(hex.slice(1), 16);
   const f = (c) => Math.round(clamp(c + amt * 255, 0, 255));
   return `rgb(${f((n >> 16) & 255)},${f((n >> 8) & 255)},${f(n & 255)})`;
