@@ -8,7 +8,7 @@ const $$ = (s) => [...document.querySelectorAll(s)];
 const kv =
   window.kv ||
   (() => {
-    let settings = { model: 'KittenML/kitten-tts-2-nano', voice: 'Otis', language: 'en', speed: 1, maxChars: 500, avatar: 'owl', style: '3d', mode: 'normal', accent: '#38e1ff', muted: false, greeting: true, microChase: true, microSpeed: 1, launchAtLogin: false, stopShortcut: 'CommandOrControl+Shift+.', agents: { 'claude-code': true, opencode: true, cli: true } };
+    let settings = { model: 'KittenML/kitten-tts-2-nano', voice: 'Edith', language: 'en', speed: 1, maxChars: 500, avatar: 'owl', style: '3d', mode: 'normal', accent: '#38e1ff', muted: false, greeting: true, microChase: true, microSpeed: 1, launchAtLogin: false, stopShortcut: 'CommandOrControl+Shift+.', agents: { 'claude-code': true, opencode: true, cli: true } };
     const voices = { en: ['Eleanor', 'Martha', 'Serena', 'Iris', 'Grace', 'Edith', 'Otis', 'Vincent', 'Max', 'Danny'], de: ['Anna', 'Mia', 'Lukas', 'Paul'], fr: ['Juliette', 'Gabriel', 'Nicolas'], hi: ['Priya', 'Ananya', 'Arjun', 'Vikram'] };
     const integrations = { claude: { detected: true, installed: true }, opencode: { detected: true, installed: false } };
     return {
