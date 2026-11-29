@@ -356,7 +356,8 @@ code { font-family: var(--font-mono); font-size: 0.92em; }
 }
 .inline-link { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: color-mix(in oklab, currentColor 40%, transparent); transition: text-decoration-color 0.2s; }
 .inline-link:hover { text-decoration-color: currentColor; }
-@media (max-width: 639px) { .nav__actions .btn { display: none; } }
+/* closed on a phone the bar shows only the logo and the menu button; the open sheet offers both actions */
+@media (max-width: 639px) { .nav:not(.is-open) .nav__actions .btn { display: none; } }
 
 /* ── support, made evident: a warm card with the coffee button ───────── */
 
@@ -511,3 +512,25 @@ footer.closing .closing__cta h2 { font-size: var(--t-h1, clamp(38px, 3vw + 20px,
 .btn.btn--coffee.nav-coffee { min-height: 0; padding: 0 16px 0 10px; }
 .btn.btn--coffee.nav-coffee .ic { width: 20px; height: 20px; padding: 0; background: none; }
 @media (max-width: 1279px) { .btn.btn--coffee.nav-coffee { font-size: 0; gap: 0; padding: 0; width: 44px; justify-content: center; } }
+
+/* ── Mobile first: on a phone every section takes the height of its content ───────────────────────
+   The kit makes each section at least one (or two, .g2m) full screens tall so a desktop screenshot
+   frames one idea at a time. On a phone that left screens of empty ground between short sections, so
+   here sections size to their content with a steady rhythm, and pictures that used to fill the leftover
+   screen get their own natural or fixed heights. */
+@media (max-width: 639px) {
+  main > :is(section, .section):not(.hero, .section--hero), footer.closing {
+    min-height: 0;
+    padding: 64px 0 calc(48px + var(--bar, 0px));
+  }
+  :where(main > :is(section, .section):not(.hero, .section--hero):has(> :is(.wrap, .container)), footer.closing) { grid-template-rows: auto; }
+  main > :is(section, .section).g2m > :is(.wrap, .container), footer.closing.g2m > .wrap { grid-template-rows: auto auto; row-gap: 56px; }
+  main > :is(section, .section) > .wrap > .fill, .group > .fill { flex: none; }
+  /* pictures that used to stretch into the leftover screen get a height of their own */
+  .kv-two .frame--fill.normal-frame { flex: none; height: 620px; min-height: 0; }
+  .mode-split > .frame.frame--fill.mini-frame { flex: none; height: auto; min-height: 0; }
+  .frame.micro-frame { flex: none; min-height: 220px; }
+  .frame.cast-left, .kv-two .group > .frame.cast-left { flex: none; min-height: 560px; }
+  .frame.cast-pick, .kv-two .group > .frame.cast-pick { flex: none; }
+  .cast-cards { flex: none; grid-template-rows: none; grid-auto-rows: 168px; }
+}

@@ -13,6 +13,7 @@ function Bubble() {
     <div className={`kvm ui-app${speaking ? ' is-speaking' : ''}`} style={{ ...themeStyle('dog'), '--session': 'hsl(152 70% 45%)' }}>
       <button
         type="button"
+        data-voice="dog"
         className="kvm__bubble"
         aria-label={speaking ? 'Stop Pumi' : 'Play Pumi’s voice'}
         onClick={() => {
@@ -60,7 +61,7 @@ export default function Mini() {
               the full panel again.
             </p>
             <div>
-              <button type="button" className={`play-pill${speaking ? ' is-on' : ''}`} onClick={() => play('dog')} aria-pressed={speaking} style={themeStyle('dog')}>
+              <button type="button" data-voice="dog" className={`play-pill${speaking ? ' is-on' : ''}`} onClick={() => play('dog')} aria-pressed={speaking} style={themeStyle('dog')}>
                 <span className="play-pill__disc"><IconPlay playing={speaking} /></span>
                 <span className="play-pill__words">
                   <span className="play-pill__main">{speaking ? 'Stop Pumi' : loading ? 'Loading the voice' : 'Play Pumi’s voice'}</span>

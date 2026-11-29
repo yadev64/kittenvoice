@@ -70,7 +70,7 @@ export function PlayCard({ id, sub }) {
   const { speaking, loading } = useCaption(id);
   const name = byId(id).name;
   return (
-    <button type="button" className={`play-pill${speaking ? ' is-on' : ''}`} onClick={() => play(id)} aria-pressed={speaking}>
+    <button type="button" data-voice={id} className={`play-pill${speaking ? ' is-on' : ''}`} onClick={() => play(id)} aria-pressed={speaking}>
       <span className="play-pill__disc"><IconPlay playing={speaking} /></span>
       <span className="play-pill__words">
         <span className="play-pill__main">{speaking ? `Stop ${name}` : loading ? 'Loading the voice' : `Play ${name}’s voice`}</span>
@@ -100,6 +100,7 @@ export default function Widget({ id = 'kitten', session = 'Claude Code · api-se
       </div>
       <button
         type="button"
+        data-voice={id}
         className="kvw__stage"
         aria-label={speaking ? `Stop ${name}` : `Play ${name}'s voice`}
         onClick={() => {

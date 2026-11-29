@@ -5,6 +5,8 @@
 <p align="center"><b>A floating, lip-syncing companion that speaks for your AI coding agents.</b><br>
 Claude Code and OpenCode talk back to you through a little Jarvis on your desktop: fully local, powered by <a href="https://github.com/KittenML/KittenTTS">KittenTTS</a>.</p>
 
+<p align="center"><a href="https://kittenvoice.yadev.cc">Website</a> · <a href="https://buymeacoffee.com/yadev64">Buy me a coffee</a></p>
+
 ---
 
 When your agent finishes a turn, KittenVoice reads the spoken part of its reply aloud: prose only, without code
@@ -115,6 +117,11 @@ You can preview the avatars and the widget in any browser:
 This project is built spec-first with [spec-kit](https://github.com/github/spec-kit): the principles are in
 `.specify/memory/constitution.md`, and the design is in `specs/`. New characters are welcome. Each one is a
 single file per style that follows [`contracts/avatar-rig.md`](specs/001-floating-voice-companion/contracts/avatar-rig.md).
+
+## Support
+
+KittenVoice is free and always will be. If it keeps you company while your agents work, you can
+[buy me a coffee](https://buymeacoffee.com/yadev64). Thank you!
 
 ## License and credits
 

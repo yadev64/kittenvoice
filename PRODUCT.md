@@ -47,7 +47,7 @@ to talk). Controlled from the widget, tray, settings window, a `kittenvoice` CLI
   Chromwell (Robot) Max, Aurel (Orb) Otis. Names were checked against existing characters, mascots and apps.
 - Memory (macOS physical footprint): ~210 MB idle with the engine released, ~400 MB with it loaded.
 - Repo: https://github.com/yadev64/kittenvoice · License MIT.
-- Undecided: Buy Me a Coffee link (placeholder until the owner provides it); custom domain.
+- Website: https://kittenvoice.yadev.cc · Support: https://buymeacoffee.com/yadev64
 
 ## Brand Commitments
 

@@ -1,7 +1,7 @@
 // Live characters and stills from the app's own avatar code (src/kv, synced from app/renderer).
 // A live avatar draws only while it is on screen; a still is one frame drawn and kept as a PNG, so the
 // page never holds more than three live WebGL contexts (hero, cast stage, pet).
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AVATARS, loadAvatar } from '../kv/avatars/registry.js';
 import { createRig, stepRig, react } from '../kv/avatars/rig.js';
 import { levels, speakingId, subscribe } from './voice.js';
@@ -121,6 +121,20 @@ export function useLiveAvatar(ref, { id, style = '3d', variant = 'face', voice, 
     };
   }, [id, style, variant, voiceId]);
   return api;
+}
+
+/** True once the element comes within `margin` of the viewport (and stays true). */
+export function useNear(ref, margin = '600px') {
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (near || !el) return;
+    if (typeof IntersectionObserver !== 'function') return setNear(true);
+    const io = new IntersectionObserver((es) => es.some((e) => e.isIntersecting) && setNear(true), { rootMargin: margin });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref, margin, near]);
+  return near;
 }
 
 // ── stills ───────────────────────────────────────────────────────────
