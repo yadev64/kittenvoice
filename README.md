@@ -62,7 +62,7 @@ See [INSTALL.md](INSTALL.md) for details and troubleshooting.
 | `kittenvoice status` · `doctor` | What's running, and what's missing |
 | `kittenvoice install-hooks` / `uninstall-hooks` | Connect or disconnect Claude Code and OpenCode |
 
-In the widget: drag it anywhere, click the character to poke it, double-click the Mini bubble to expand it, and right-click for a menu (modes, mute, settings, quit).
+In the widget: drag it anywhere, click the character to poke it, double-click the Mini bubble or the Micro pet to bring back the full widget, and right-click for a menu (modes, mute, settings, quit).
 The tray / menu-bar icon has every option.
 
 ## How it works

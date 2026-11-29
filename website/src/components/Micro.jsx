@@ -13,7 +13,7 @@ export default function Micro() {
         <div className="grid micro-intro">
           <p className="t-lead span-6">
             It notices your pointer, chases it and pounces. Pick it up and throw it: it falls, bounces and dusts itself off. When an
-            agent speaks, it stops and talks in a speech bubble.
+            agent speaks, it stops and talks in a speech bubble. Double-click it to bring back the full widget.
           </p>
           <div className="span-6 start-7 micro-try desk-only">
             <p className="micro-note">
