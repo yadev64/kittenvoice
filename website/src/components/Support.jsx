@@ -23,6 +23,10 @@ export default function Support() {
             <p className="coffee-alt">
               Or <a className="inline-link" href={GITHUB_URL}>star the repo on GitHub</a> so other developers find it.
             </p>
+            <a className="coffee-qr split-col__end" href={BUY_ME_A_COFFEE_URL} aria-label="Buy me a coffee (QR code for your phone)">
+              <span className="coffee-qr__code" aria-hidden="true" />
+              <span className="coffee-qr__label">Scan with<br />your phone</span>
+            </a>
           </div>
           <div className="frame span-6 start-7 coffee-frame">
             <Lineup className="coffee-frame__cast" />

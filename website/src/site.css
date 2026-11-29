@@ -534,3 +534,18 @@ footer.closing .closing__cta h2 { font-size: var(--t-h1, clamp(38px, 3vw + 20px,
   .frame.cast-pick, .kv-two .group > .frame.cast-pick { flex: none; }
   .cast-cards { flex: none; grid-template-rows: none; grid-auto-rows: 168px; }
 }
+
+/* support: the Buy Me a Coffee QR as a small tilted sticker under the words, for desktop visitors paying from a phone.
+   Hidden on touch screens and narrow widths, where the button is already in hand. */
+.coffee-qr {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 14px; margin-top: var(--s-4);
+  padding: 10px 18px 10px 10px; background: #fff; border-radius: 16px; color: var(--p-ink); text-decoration: none;
+  box-shadow: 0 10px 28px rgba(120, 60, 20, 0.14); transform: rotate(-3deg);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s;
+}
+.coffee-qr:hover, .coffee-qr:focus-visible { transform: rotate(0deg) translateY(-2px); box-shadow: 0 14px 34px rgba(120, 60, 20, 0.2); }
+/* a background, not an <img>: only the shown sticker fetches the picture */
+.coffee-qr__code { flex: none; width: 112px; height: 112px; border-radius: 8px; background: url(/shots/coffee-qr.webp) center / cover; }
+.coffee-qr__label { flex: none; white-space: nowrap; font-size: 15px; line-height: 1.35; font-weight: 600; }
+@media (max-width: 1023px), (pointer: coarse) { .coffee-qr { display: none; } }
+@media (prefers-reduced-motion: reduce) { .coffee-qr { transition: none; } }
