@@ -37,3 +37,9 @@ export default {
 
 `variant: 'full'` draws a body with legs/feet suitable for walking (micro mode);
 `'face'` frames the head for the HUD and mini bubble.
+
+## Themes (added in spec 002)
+Each entry in `app/renderer/avatars/registry.js` carries a `theme`:
+`{ bg: [top, bottom], ink, sub, accent, panel, line, hud? }`. The widget and settings use it for backgrounds and UI
+colours; `hud: true` (Magic Orb only) switches to the Jarvis HUD. Anime characters export `C`, `faceSpec` and
+`paintFace(ctx, rig, cx, cy, k)` from their 2D module so the 3D module paints the same face onto a `faceDecal`.

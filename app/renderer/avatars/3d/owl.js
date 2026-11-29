@@ -1,127 +1,133 @@
-import { defineAvatar3D, THREE, mat, sphere, makeEye, makeLegs, FLOOR } from './kit.js';
+// Owl — anime toon 3D: a cel-shaded lilac fluff ball with outlines; the face is painted with the same code as the 2D owl.
+import { defineAvatar3D, THREE, FLOOR } from './kit.js';
+import { toon, part, ball, faceDecal, toonLights } from '../anime/toon.js';
+import { expression } from '../anime/face.js';
+import { C, paintFace } from '../2d/owl.js';
 
-const C = { body: '#7a5c8f', belly: '#efe3d0', disc: '#f6ecdc', iris: '#ffb324', beak: '#ffa23a', tuft: '#5d4472', feet: '#ff9d2e' };
+const LINE = C.line;
+// Toon lights brighten flat colours, so the 3D fills sit a touch deeper than the 2D ones.
+const BODY = '#d8c4f4';
+const WING = '#a98fe0';
+const BELLY = '#f6ece4';
+
+/** Ear tuft: two stacked leaf-shaped feathers leaning outwards. */
+function tuft(side) {
+  const g = new THREE.Group();
+  for (const [x, y, r, len, rz] of [[0.1, 0.28, 0.17, 1.6, -0.5], [-0.12, 0.18, 0.14, 1.35, -0.25]]) {
+    const f = ball(r, WING, LINE, 0.03);
+    f.scale.set(1, len * 1.5, 0.5);
+    f.position.set(side * x, y, 0);
+    f.rotation.z = side * rz;
+    g.add(f);
+  }
+  g.position.set(side * 0.62, 0.62, -0.1);
+  g.rotation.z = -side * 0.25;
+  return g;
+}
+
+/** Wing "hand": a flattened teardrop hanging from a shoulder pivot. */
+function wing(side) {
+  const pivot = new THREE.Group();
+  const w = ball(0.24, WING, LINE, 0.03);
+  w.scale.set(0.62, 1.35, 0.55);
+  w.position.set(side * 0.06, -0.26, 0);
+  pivot.add(w);
+  return pivot;
+}
+
+function foot(side) {
+  const g = new THREE.Group();
+  for (const d of [-1, 0, 1]) {
+    const t = ball(0.075, C.feet, LINE, 0.018);
+    t.scale.set(1, 0.7, 1.5);
+    t.position.set(d * 0.085, 0, 0.04 + (d === 0 ? 0.03 : 0));
+    t.rotation.y = d * 0.35;
+    g.add(t);
+  }
+  g.position.x = side * 0.22;
+  return g;
+}
 
 export default defineAvatar3D(
-  { id: 'owl', name: 'Owl', tagline: 'Wise night-shift co-pilot', palette: { primary: C.body, secondary: C.belly, eye: C.iris } },
+  { id: 'owl', name: 'Owl', tagline: 'Wise night-shift co-pilot', palette: { primary: C.body, secondary: C.wing, eye: C.eye } },
   ({ variant }) => {
     const root = new THREE.Group();
     const full = variant === 'full';
-    const fur = mat(C.body, { roughness: 0.75, sheen: 1, sheenColor: '#d9c4ff', clearcoat: 0.05 });
 
-    // Owls are mostly head: one egg-shaped body.
-    const body = sphere(1, fur, 48);
-    body.scale.set(1.0, 1.08, 0.92);
-    root.add(body);
+    // Head
+    const headPivot = new THREE.Group();
+    const head = ball(1, BODY, LINE, 0.045);
+    head.scale.set(1.12, 0.98, 0.95);
+    headPivot.add(head);
+    const face = faceDecal(1, (ctx, rig, size, k) => paintFace(ctx, rig, size / 2, size / 2, k), { span: 2.4, size: 640 });
+    head.add(face);
+    const tufts = [tuft(-1), tuft(1)];
+    headPivot.add(...tufts);
+    root.add(headPivot);
 
-    const belly = sphere(0.62, mat(C.belly, { roughness: 0.85, sheen: 0.6, clearcoat: 0 }), 40);
-    belly.position.set(0, -0.42, 0.52);
-    belly.scale.set(1, 0.85, 0.55);
-    root.add(belly);
-    // little chevrons on the belly
-    const chevMat = mat('#c9b79c', { roughness: 0.9, clearcoat: 0 });
-    for (let row = 0; row < 3; row++) {
-      for (let i = -1; i <= 1; i++) {
-        const x = i * 0.2 + (row % 2 ? 0.1 : 0);
-        if (Math.abs(x) > 0.34 - row * 0.05) continue;
-        const v = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.014, 6, 12, Math.PI), chevMat);
-        v.position.set(x, -0.28 - row * 0.15, 0.86 - row * 0.02);
-        v.rotation.set(0.25, 0, Math.PI);
-        root.add(v);
-      }
-    }
-
-    // Facial disc: two flattened discs make the heart-shaped face.
-    const discMat = mat(C.disc, { roughness: 0.8, sheen: 0.5, clearcoat: 0 });
-    const eyes = [];
-    for (const s of [-1, 1]) {
-      const d = sphere(0.42, discMat, 40);
-      d.position.set(s * 0.3, 0.18, 0.66);
-      d.scale.set(1, 1, 0.35);
-      root.add(d);
-      const e = makeEye({ r: 0.27, iris: C.iris, irisR: 0.78, pupilR: 0.52, lid: C.body });
-      e.position.set(s * 0.3, 0.2, 0.74);
-      root.add(e);
-      eyes.push(e);
-      // tuft
-      const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.5, 20), mat(C.tuft, { roughness: 0.8, sheen: 0.3, sheenColor: '#b89ad6' }));
-      tuft.position.set(s * 0.58, 0.92, 0.05);
-      tuft.rotation.z = -s * 0.55;
-      root.add(tuft);
-      eyes[`tuft${s}`] = tuft;
-    }
-
-    // Brows
-    const browMat = mat('#4e3a60', { roughness: 0.8 });
-    const brows = [-1, 1].map((s) => {
-      const b = new THREE.Mesh(new THREE.CapsuleGeometry(0.035, 0.26, 4, 8), browMat);
-      b.rotation.z = Math.PI / 2 + s * 0.25;
-      b.position.set(s * 0.32, 0.55, 0.82);
-      root.add(b);
-      return b;
+    // Body: a round fluff ball with a cream belly and wing hands.
+    const bodyG = new THREE.Group();
+    const body = ball(0.7, BODY, LINE, 0.04);
+    body.scale.set(1, 0.95, 0.88);
+    bodyG.add(body);
+    const bellyM = new THREE.Mesh(new THREE.SphereGeometry(0.46, 32, 20), toon(BELLY));
+    bellyM.scale.set(0.95, 1, 0.42);
+    bellyM.position.set(0, -0.06, 0.44);
+    bodyG.add(bellyM);
+    const wings = [wing(-1), wing(1)];
+    wings.forEach((w, i) => {
+      const s = i ? 1 : -1;
+      w.position.set(s * 0.6, 0.16, 0.12);
+      bodyG.add(w);
     });
+    root.add(bodyG);
 
-    // Beak: fixed upper, hinged lower that opens with speech
-    const beakMat = mat(C.beak, { roughness: 0.35, clearcoat: 0.8 });
-    const upper = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.3, 24), beakMat);
-    upper.rotation.x = Math.PI; // point down
-    upper.scale.z = 0.7;
-    upper.position.set(0, -0.06, 0.97);
-    root.add(upper);
-    const jaw = new THREE.Group();
-    jaw.position.set(0, -0.02, 0.92);
-    root.add(jaw);
-    const lower = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.18, 20), mat('#e07f1c', { roughness: 0.4 }));
-    lower.rotation.x = Math.PI;
-    lower.position.set(0, -0.12, 0.02);
-    lower.scale.z = 0.6;
-    jaw.add(lower);
-    const cavity = sphere(0.08, new THREE.MeshBasicMaterial({ color: '#3a0d16' }), 20);
-    cavity.position.set(0, -0.1, 0.96);
-    cavity.scale.set(1, 0.2, 0.4);
-    root.add(cavity);
-
-    // Wings
-    const wingMat = mat('#6a4e7e', { roughness: 0.75, sheen: 1, sheenColor: '#d9c4ff' });
-    const wings = [-1, 1].map((s) => {
-      const pivot = new THREE.Group();
-      pivot.position.set(s * 0.88, 0.0, 0);
-      const w = sphere(0.5, wingMat, 32);
-      w.scale.set(0.35, 1, 0.7);
-      w.position.set(0, -0.42, 0);
-      pivot.add(w);
-      root.add(pivot);
-      return { pivot, s };
-    });
-
-    let legs = null;
+    const feet = [];
     if (full) {
-      legs = makeLegs({ color: C.feet, foot: C.feet, spread: 0.28, len: 0.18, r: 0.07 });
-      legs.position.set(0, -1.02, 0.1);
-      root.add(legs);
-      root.scale.setScalar(0.92);
-      root.position.y = FLOOR + 1.02 * 0.92 + 0.38 * 0.92;
+      headPivot.position.y = 0.66;
+      headPivot.scale.setScalar(0.82);
+      bodyG.position.y = -0.42;
+      for (const s of [-1, 1]) {
+        const f = foot(s);
+        f.position.set(s * 0.24, -1.07, 0.3);
+        root.add(f);
+        feet.push({ f, s });
+      }
+      root.scale.setScalar(0.9);
+      root.position.y = FLOOR + 1.13 * 0.9;
+    } else {
+      bodyG.position.set(0, -1.3, -0.2);
+      bodyG.scale.setScalar(1.25);
+      root.scale.setScalar(0.8);
+      root.position.y = -0.06;
     }
 
     return {
       root,
       update(rig) {
-        for (const e of eyes) e.update(rig.lookX, rig.lookY, rig.blink);
-        const surprised = rig.reaction === 'surprised' ? Math.sin(Math.PI * rig.reactionT) : 0;
-        const happy = rig.reaction === 'happy' ? 1 : 0;
-        jaw.rotation.x = rig.mouthOpen * 0.75;
-        cavity.scale.set(0.8 + rig.mouthWide * 0.6, 0.2 + rig.mouthOpen * 1.2, 0.4);
-        cavity.position.y = -0.1 - rig.mouthOpen * 0.05;
-        brows.forEach((b, i) => {
-          b.position.y = 0.55 + rig.level * 0.05 + surprised * 0.08;
-          b.rotation.z = Math.PI / 2 + (i ? 1 : -1) * (0.25 - rig.level * 0.15);
+        face.paint(rig);
+        const ex = expression(rig);
+        const peek = Math.max(0, Math.sin(rig.time * 0.37)) ** 30 * 0.18;
+        headPivot.rotation.z = Math.sin(rig.time * 0.9) * 0.05 - ex.lookX * 0.06 - peek;
+        headPivot.rotation.y = ex.lookX * 0.12;
+        const perk = ex.level * 0.15 + ex.surprised * 0.22;
+        tufts.forEach((t, i) => {
+          const s = i ? 1 : -1;
+          t.rotation.z = -s * (0.25 - perk);
+          t.position.y = 0.62 + perk * 0.25;
         });
-        const flap = Math.sin(rig.time * 9) * 0.25 * Math.max(rig.walking, rig.level) + happy * Math.sin(rig.time * 24) * 0.5;
-        for (const { pivot, s } of wings) pivot.rotation.z = s * (0.12 + flap);
-        eyes.tuft1 && (eyes.tuft1.rotation.z = -0.55 - rig.level * 0.2);
-        eyes['tuft-1'] && (eyes['tuft-1'].rotation.z = 0.55 + rig.level * 0.2);
-        legs?.update(rig);
+        wings.forEach((w, i) => {
+          const s = i ? 1 : -1;
+          const flap = Math.sin(rig.time * 16) * 0.14 * ex.level + Math.sin(rig.time * 1.6 + s) * 0.04 + ex.happy * 0.6 + ex.surprised * 0.4 + rig.walking * Math.sin(rig.walkPhase + (s > 0 ? Math.PI : 0)) * 0.25;
+          w.rotation.z = s * (0.15 + flap);
+        });
+        for (const { f, s } of feet) {
+          const ph = rig.walkPhase + (s > 0 ? Math.PI : 0);
+          f.position.y = -1.07 + Math.max(0, Math.cos(ph)) * 0.08 * rig.walking;
+          f.position.z = 0.3 + Math.sin(ph) * 0.1 * rig.walking;
+        }
       },
     };
   },
+  { toon: true, lights: toonLights },
 );

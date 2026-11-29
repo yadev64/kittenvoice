@@ -11,16 +11,18 @@
   <!-- NORMAL: Jarvis-style HUD panel -->
   <section id="panel" class="panel" data-hit>
     <header class="hud-head" data-drag>
-      <div class="brand"><span class="pulse"></span><span class="word">KITTENVOICE</span></div>
+      <div class="brand"><span class="pulse"></span><span class="word">KittenVoice</span></div>
       <div class="status" id="status">BOOTING</div>
       <nav class="tools">
         <button class="icon" data-cmd="mode" data-arg="mini" title="Mini bubble"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/></svg></button>
         <button class="icon" data-cmd="mode" data-arg="micro" title="Micro pet on the taskbar"><svg viewBox="0 0 24 24"><path d="M4 18h16M8 18v-4a4 4 0 0 1 8 0v4"/></svg></button>
         <button class="icon" data-cmd="settings" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button>
+        <button class="icon quit" data-cmd="quit" title="Quit KittenVoice"><svg viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.3 7.3a8 8 0 1 0 11.4 0"/></svg></button>
       </nav>
     </header>
 
     <div class="stage-wrap" data-drag>
+      <div class="spot"></div>
       <svg class="rings" viewBox="0 0 300 300" aria-hidden="true">
         <defs>
           <radialGradient id="core" cx="50%" cy="50%" r="50%">
@@ -33,7 +35,7 @@
         <g class="r2"><circle cx="150" cy="150" r="130" class="arc" stroke-dasharray="180 40 60 40 120 377"/></g>
         <g class="r3"><circle cx="150" cy="150" r="121" class="arc thin" stroke-dasharray="2 14"/></g>
         <g class="r4"><circle cx="150" cy="150" r="114" class="arc bold" stroke-dasharray="40 320 20 336"/></g>
-        <circle id="levelRing" cx="150" cy="150" r="106" class="arc level" stroke-dasharray="0 999"/>
+        <circle id="levelRing" cx="150" cy="150" r="106" class="arc level" stroke-dasharray="0 999" transform="rotate(-90 150 150)"/>
         <g class="ticks"></g>
       </svg>
       <div class="avatar" id="avatarNormal"></div>
@@ -57,12 +59,13 @@
     <div class="bubble" data-hit data-drag>
       <svg class="mini-ring" viewBox="0 0 160 160" aria-hidden="true">
         <circle cx="80" cy="80" r="76" class="arc thin" stroke-dasharray="3 7"/>
-        <circle id="miniLevel" cx="80" cy="80" r="70" class="arc level" stroke-dasharray="0 999"/>
+        <circle id="miniLevel" cx="80" cy="80" r="70" class="arc level" stroke-dasharray="0 999" transform="rotate(-90 80 80)"/>
       </svg>
       <div class="avatar" id="avatarMini"></div>
       <div class="mini-tools">
         <button class="icon sm" data-cmd="mode" data-arg="normal" title="Expand"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
         <button class="icon sm" data-cmd="stop" title="Stop"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></svg></button>
+        <button class="icon sm quit" data-cmd="quit" title="Quit KittenVoice"><svg viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.3 7.3a8 8 0 1 0 11.4 0"/></svg></button>
       </div>
     </div>
     <div class="badge" id="miniBadge" data-hit><span class="dot"></span><span class="name">idle</span></div>

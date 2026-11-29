@@ -52,9 +52,19 @@ class Engine:
         with self.load_lock:
             send(op="loading", model=model_id, detail="downloading")
             try:
+                from .lean import allow_torch, hide_torch, make_bart_lazy, onnx_without_arena, trim_spacy
+
+                hide_torch()
+                onnx_without_arena()
+                trim_spacy()
                 from kittenml import KittenTTS  # slow import; done lazily
 
-                m = KittenTTS(model_id)
+                make_bart_lazy()
+                try:
+                    m = KittenTTS(model_id)
+                except ImportError:
+                    allow_torch()  # a torch-based model (e.g. the large KittenTTS 2)
+                    m = KittenTTS(model_id)
                 send(op="loading", model=model_id, detail="warming")
                 voices = self._voices(m)
                 accepts = set(inspect.signature(m.generate_stream).parameters)
