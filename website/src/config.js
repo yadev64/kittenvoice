@@ -2,9 +2,7 @@
 
 export const GITHUB_URL = 'https://github.com/yadev64/kittenvoice';
 
-// OWNER: replace this with your own Buy Me a Coffee page (https://www.buymeacoffee.com/<your-handle>).
-// Until then the button opens the Buy Me a Coffee home page so it still lands somewhere real.
-export const BUY_ME_A_COFFEE_URL = 'https://www.buymeacoffee.com';
+export const BUY_ME_A_COFFEE_URL = 'https://buymeacoffee.com/yadev64';
 
 export const INSTALL_PROMPT = 'Install KittenVoice from https://github.com/yadev64/kittenvoice — follow its AGENTS.md';
 

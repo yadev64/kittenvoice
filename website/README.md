@@ -16,5 +16,5 @@ starts downloading when a finger or pointer lands on its play control. Dev (`npm
 
 **Vercel:** set the project's root directory to `website/`, build command `npm run build`, output `dist`.
 
-**Before launch:** set `BUY_ME_A_COFFEE_URL` in `src/config.js` to your Buy Me a Coffee page, and add a canonical
-URL once a domain exists. Design system: `../DESIGN.md`.
+**Live:** https://kittenvoice.yadev.cc (Vercel). Site links (GitHub, Buy Me a Coffee, the site URL) live in
+`src/config.js`; the canonical and share tags are in `index.html`. Design system: `../DESIGN.md`.
