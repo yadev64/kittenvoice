@@ -11,3 +11,9 @@ out/
 .taste-skill/
 website/dist/
 .impeccable/review/
+.vite/
+.vercel/
+.env
+.env.*
+!.env.example
+coverage/
