@@ -39,7 +39,7 @@ export default function Lineup({ cols = 3, className = '' }) {
     };
   }, [cols]);
   return src ? (
-    <img loading="lazy" className={className} decoding="async" src={src} width={cols * W} height={Math.ceil(AVATARS.length / cols) * H} alt="The six characters side by side: Kitten, Owl, Dog, Buddy, Robot and the Magic Orb" />
+    <img loading="lazy" className={className} decoding="async" src={src} width={cols * W} height={Math.ceil(AVATARS.length / cols) * H} alt="The six characters side by side: Saffi the Kitten, Hoshi the Owl, Pumi the Dog, Tavi the Buddy, Chromwell the Robot and Aurel the Magic Orb" />
   ) : (
     <span className={className} aria-hidden="true" />
   );

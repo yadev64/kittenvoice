@@ -38,7 +38,7 @@ function tail() {
 }
 
 export default defineAvatar3D(
-  { id: 'dog', name: 'Dog', tagline: 'Loyal pair-programmer', palette: { primary: C.fur, secondary: C.cream, eye: C.eye } },
+  { id: 'dog', name: 'Pumi', kind: 'Dog', tagline: 'Loyal pair-programmer', palette: { primary: C.fur, secondary: C.cream, eye: C.eye } },
   ({ variant }) => {
     const root = new THREE.Group();
     const full = variant === 'full';

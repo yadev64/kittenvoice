@@ -24,7 +24,8 @@ agent settings (every changed file is backed up first).
 5. Tell the user:
    - It has to be connected from a **new** agent session, because hooks load when a session starts. Claude
      Code and OpenCode will then speak their replies through the floating companion.
-   - Run `kittenvoice settings` to pick a character (Owl, Kitten, Robot, Magic Orb, Dog, Buddy; 2D or 3D),
+   - Run `kittenvoice settings` to pick a character (Saffi the Kitten, Hoshi the Owl, Pumi the Dog, Tavi the Buddy,
+     Chromwell the Robot, Aurel the Magic Orb; 2D or 3D),
      a voice, and a mode (Normal / Mini / Micro).
    - Press `Cmd/Ctrl+Shift+.` anywhere to stop speech.
 

@@ -211,7 +211,7 @@ function head(ctx, rig, accent) {
 }
 
 export default defineAvatar2D(
-  { id: 'robot', name: 'Robot', tagline: 'Polished chrome butler', palette: { primary: C.pearl, secondary: C.chrome, eye: '#38e1ff' } },
+  { id: 'robot', name: 'Chromwell', kind: 'Robot', tagline: 'Polished chrome butler', palette: { primary: C.pearl, secondary: C.chrome, eye: '#38e1ff' } },
   (ctx, rig, { accent, variant }) => {
     const full = variant === 'full';
     if (!full) {

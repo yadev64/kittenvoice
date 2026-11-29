@@ -71,7 +71,7 @@ function rrShape(w, h, r) {
 }
 
 export default defineAvatar3D(
-  { id: 'robot', name: 'Robot', tagline: 'Polished chrome butler', palette: { primary: C.pearl, secondary: '#a9b3c1', eye: '#38e1ff' } },
+  { id: 'robot', name: 'Chromwell', kind: 'Robot', tagline: 'Polished chrome butler', palette: { primary: C.pearl, secondary: '#a9b3c1', eye: '#38e1ff' } },
   ({ variant, accent }) => {
     const root = new THREE.Group();
     const full = variant === 'full';

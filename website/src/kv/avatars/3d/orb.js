@@ -49,7 +49,7 @@ void main(){ float f = 1.0 - abs(dot(normalize(vN), vec3(0.0,0.0,1.0))); gl_Frag
 }`;
 
 export default defineAvatar3D(
-  { id: 'orb', name: 'Magic Orb', tagline: 'Pure Jarvis energy', palette: { primary: '#38e1ff', secondary: '#0b2a4a', eye: '#e8fbff' } },
+  { id: 'orb', name: 'Aurel', kind: 'Magic Orb', tagline: 'Pure Jarvis energy', palette: { primary: '#38e1ff', secondary: '#0b2a4a', eye: '#e8fbff' } },
   ({ accent, variant }) => {
     const full = variant === 'full';
     const root = new THREE.Group();

@@ -152,7 +152,7 @@ function tail(ctx, rig, x, y, k, speed = 1) {
 }
 
 export default defineAvatar2D(
-  { id: 'kitten', name: 'Kitten', tagline: 'Curious, a little chaotic', palette: { primary: C.fur, secondary: C.cream, eye: C.eye } },
+  { id: 'kitten', name: 'Saffi', kind: 'Kitten', tagline: 'Curious, a little chaotic', palette: { primary: C.fur, secondary: C.cream, eye: C.eye } },
   (ctx, rig, { variant }) => {
     if (variant === 'full') {
       groundShadow(ctx, 100, 192, 38);

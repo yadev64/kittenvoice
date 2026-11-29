@@ -80,7 +80,7 @@ function hoodieTop() {
 }
 
 export default defineAvatar3D(
-  { id: 'buddy', name: 'Buddy', tagline: 'Friendly anime sidekick', palette: { primary: C.hoodie, secondary: C.hair, eye: C.eye } },
+  { id: 'buddy', name: 'Tavi', kind: 'Buddy', tagline: 'Friendly anime sidekick', palette: { primary: C.hoodie, secondary: C.hair, eye: C.eye } },
   ({ variant }) => {
     const root = new THREE.Group();
     const full = variant === 'full';

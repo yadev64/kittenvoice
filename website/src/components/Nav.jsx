@@ -8,8 +8,8 @@ const chev = (
 );
 
 const MODES = [
-  { href: '#normal', img: '/shots/widget-normal-owl-sm.webp', w: 380, h: 540, alt: 'The Normal panel with the Owl, a session label, captions and history', title: 'Normal', line: 'Captions, labels and history' },
-  { href: '#mini', img: '/shots/widget-mini-dog.webp', w: 380, h: 420, alt: 'The Mini bubble with the Dog and its session badge', title: 'Mini', line: 'A bubble with a session badge' },
+  { href: '#normal', img: '/shots/widget-normal-owl-sm.webp', w: 380, h: 540, alt: 'The Normal panel with Hoshi the Owl, a session label, captions and history', title: 'Normal', line: 'Captions, labels and history' },
+  { href: '#mini', img: '/shots/widget-mini-dog.webp', w: 380, h: 420, alt: 'The Mini bubble with Pumi the Dog and its session badge', title: 'Mini', line: 'A bubble with a session badge' },
   { href: '#micro', img: '/shots/widget-micro-dog-sm.webp', w: 520, h: 130, alt: 'The Micro pet on the taskbar edge with a speech bubble', title: 'Micro', line: 'A pet on your taskbar' },
 ];
 

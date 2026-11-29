@@ -11,7 +11,7 @@ When your agent finishes a turn, KittenVoice reads the spoken part of its reply 
 blocks, tables, links or file paths. A character on your screen talks it out with its mouth in sync with the
 audio and shows **which session is talking**. Type your next prompt and it stops at once.
 
-- 🐱 **Six characters, 2D or 3D**: Kitten, Owl, Dog and Buddy in a clean anime style (the 3D models are cel-shaded with painted anime faces), plus a chrome Robot and a Jarvis-style Magic Orb.
+- 🐱 **Six characters, 2D or 3D**: Saffi the Kitten, Hoshi the Owl, Pumi the Dog and Tavi the Buddy in a clean anime style (the 3D models are cel-shaded with painted anime faces), plus Chromwell, a chrome Robot, and Aurel, a Jarvis-style Magic Orb.
 - 🎨 **Backgrounds that match the character**: each one has its own soft gradient. The Magic Orb gets the full Jarvis HUD.
 - 🗣 **Real lip-sync**: the mouth follows the live audio (loudness opens it, the vowel brightness sets its width).
 - 🧭 **Session-aware**: every voice carries a colour-coded label like `Claude Code · my-api` or `OpenCode · Fix login bug`. Several sessions queue politely instead of talking over each other.
@@ -19,7 +19,7 @@ audio and shows **which session is talking**. Type your next prompt and it stops
   - **Normal**: a floating panel with live captions, history and controls (stop, mute, modes, settings, quit).
   - **Mini**: a small bubble with a session badge.
   - **Micro**: a tiny character lives on your taskbar. It walks back and forth, notices your mouse, chases it and pounces, reacts when you click it, and stops to talk when an agent speaks. Pick it up and carry it anywhere; let go (or flick it) and it falls, bounces and dusts itself off.
-- 🎙 **Each character has its own voice**: Kitten → Serena, Owl → Edith, Dog → Danny, Buddy → Grace, Robot → Max, Orb → Otis (picked by measured pitch and expressiveness). Choose any other voice in Settings.
+- 🎙 **Each character has its own voice**: Saffi → Serena, Hoshi → Edith, Pumi → Danny, Tavi → Grace, Chromwell → Max, Aurel → Otis (picked by measured pitch and expressiveness). Choose any other voice in Settings.
 - 🪶 **Light on memory**: about 210 MB while quiet, about 400 MB while the voice engine is loaded (macOS physical footprint). The engine releases itself after 15 quiet minutes and wakes on the next reply.
 - 🔒 **Local and private**: speech runs on your CPU. The API listens on `127.0.0.1` only and refuses browser requests.
 - 🖥 **macOS, Windows and Linux**: one Electron app with the same behaviour everywhere.

@@ -219,7 +219,7 @@ function feet(ctx, rig, x, y) {
 }
 
 export default defineAvatar2D(
-  { id: 'owl', name: 'Owl', tagline: 'Wise night-shift co-pilot', palette: { primary: C.body, secondary: C.wing, eye: C.eye } },
+  { id: 'owl', name: 'Hoshi', kind: 'Owl', tagline: 'Wise night-shift co-pilot', palette: { primary: C.body, secondary: C.wing, eye: C.eye } },
   (ctx, rig, { variant }) => {
     if (variant === 'full') {
       groundShadow(ctx, 100, 192, 38);

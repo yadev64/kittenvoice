@@ -24,6 +24,7 @@ class LightG2P(unittest.TestCase):
 
     def test_rhyme_borrowing(self):
         self.assertEqual(light_g2p("vite", look), "vˈIt")
+        self.assertEqual(light_g2p("Chromwell", {**LEX, "tom": "tˈɑm", "well": "wˈɛl"}.get), "kɹˈɑm wˈɛl")
 
     def test_never_empty_and_never_imports_torch(self):
         import sys
