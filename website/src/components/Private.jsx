@@ -45,7 +45,7 @@ export default function Private() {
             </div>
           </div>
           <p className="kv-r3 mem-line" data-moment="counter-rolls">
-            Measured on macOS: about <b data-count>210</b>&nbsp;MB of memory while it waits, about <b data-count>440</b>&nbsp;MB
+            Measured on macOS: about <b data-count>210</b>&nbsp;MB of memory while it waits, about <b data-count>400</b>&nbsp;MB
             while the voice engine is loaded, and the engine lets go after <b data-count>15</b>&nbsp;minutes without a reply.
           </p>
         </div>
