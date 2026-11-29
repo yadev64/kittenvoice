@@ -55,6 +55,9 @@ export default function Nav() {
           </a>
           <CopyButton text={INSTALL_PROMPT} label="Copy the install prompt" doneLabel="Copied" />
         </div>
+        <a className="nav-coffee-mini" href={BUY_ME_A_COFFEE_URL} aria-label="Buy me a coffee" title="Buy me a coffee">
+          <img src="/assets/icons/buymeacoffee.svg" alt="" width="22" height="22" />
+        </a>
         <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
         </button>
