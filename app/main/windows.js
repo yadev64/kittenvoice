@@ -1,4 +1,4 @@
-import { BrowserWindow, screen, ipcMain } from 'electron';
+import { BrowserWindow, screen, ipcMain, shell } from 'electron';
 import path from 'node:path';
 import { APP_ROOT } from './paths.js';
 import { floatAbove, isMac } from './platform.js';
@@ -227,6 +227,18 @@ export function openSettingsWindow() {
     autoHideMenuBar: true,
     titleBarStyle: isMac ? 'hiddenInset' : 'default',
     webPreferences: { preload: PRELOAD('settings'), contextIsolation: true, sandbox: true, nodeIntegration: false },
+  });
+  // External links (GitHub, licences) open in the user's browser, never inside the app window.
+  const external = (url) => /^https:\/\//.test(url) && shell.openExternal(url);
+  settingsWin.webContents.on('will-navigate', (e, url) => {
+    if (!url.startsWith('file:')) {
+      e.preventDefault();
+      external(url);
+    }
+  });
+  settingsWin.webContents.setWindowOpenHandler(({ url }) => {
+    external(url);
+    return { action: 'deny' };
   });
   settingsWin.loadFile(PAGE('settings'));
   settingsWin.once('ready-to-show', () => settingsWin.show());

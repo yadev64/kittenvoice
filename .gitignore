@@ -8,3 +8,6 @@ out/
 *.log
 .specify/feature.json
 .playwright-mcp/
+.taste-skill/
+website/dist/
+.impeccable/review/

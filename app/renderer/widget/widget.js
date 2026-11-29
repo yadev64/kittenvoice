@@ -123,7 +123,7 @@ function engineStatus(e) {
 function renderHistory(history = []) {
   const ol = $('#history');
   ol.replaceChildren(
-    ...history.slice(0, 3).map((h) => {
+    ...history.slice(0, 2).map((h) => {
       const li = document.createElement('li');
       li.style.setProperty('--c', h.session?.color || 'var(--accent)');
       const d = document.createElement('span');
@@ -274,8 +274,19 @@ function puff(x) {
   d.classList.add('go');
 }
 
+let lastPetPoke = 0;
 function poke() {
   if (S.mode === 'micro') {
+    // Double-click the pet to bring back the full widget. Detected here rather than with 'dblclick' because the
+    // pet captures the pointer for pick-ups, and a capture-released click doesn't reliably produce a dblclick.
+    const now = performance.now();
+    if (now - lastPetPoke < 400) {
+      lastPetPoke = 0;
+      S.petClicked = false;
+      kv.cmd('mode', 'normal');
+      return;
+    }
+    lastPetPoke = now;
     S.petClicked = true;
     return;
   }

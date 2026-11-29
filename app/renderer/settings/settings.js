@@ -8,7 +8,7 @@ const $$ = (s) => [...document.querySelectorAll(s)];
 const kv =
   window.kv ||
   (() => {
-    let settings = { model: 'KittenML/kitten-tts-2-nano', voice: 'Otis', language: 'en', speed: 1, maxChars: 500, avatar: 'owl', style: '3d', mode: 'normal', accent: '#38e1ff', muted: false, greeting: true, microChase: true, microSpeed: 1, launchAtLogin: false, stopShortcut: 'CommandOrControl+Shift+.', agents: { 'claude-code': true, opencode: true, cli: true } };
+    let settings = { model: 'KittenML/kitten-tts-2-nano', voice: 'Edith', language: 'en', speed: 1, maxChars: 500, avatar: 'owl', style: '3d', mode: 'normal', accent: '#38e1ff', muted: false, greeting: true, microChase: true, microSpeed: 1, launchAtLogin: false, stopShortcut: 'CommandOrControl+Shift+.', agents: { 'claude-code': true, opencode: true, cli: true } };
     const voices = { en: ['Eleanor', 'Martha', 'Serena', 'Iris', 'Grace', 'Edith', 'Otis', 'Vincent', 'Max', 'Danny'], de: ['Anna', 'Mia', 'Lukas', 'Paul'], fr: ['Juliette', 'Gabriel', 'Nicolas'], hi: ['Priya', 'Ananya', 'Arjun', 'Vikram'] };
     const integrations = { claude: { detected: true, installed: true }, opencode: { detected: true, installed: false } };
     return {
@@ -157,6 +157,10 @@ function applySettings(s) {
   $('#model').value = known ? s.model : '__custom';
   $('#modelCustom').hidden = known;
   if (!known) $('#modelCustom').value = s.model;
+  $('#modelLicense').innerHTML =
+    s.model === 'KittenML/kitten-tts-2'
+      ? 'This model is under the <a href="https://huggingface.co/KittenML/kitten-tts-2/blob/main/LICENSE.md">Stellon Labs Community License</a>: free for research, non-commercial and limited commercial use (registration required; not above USD 1M revenue).'
+      : 'Models download from Hugging Face; each carries its own license (kitten-tts-2-nano: Apache-2.0).';
   $('#speed').value = s.speed;
   $('#speedOut').textContent = `${Number(s.speed).toFixed(2)}×`;
   $('#maxChars').value = s.maxChars;

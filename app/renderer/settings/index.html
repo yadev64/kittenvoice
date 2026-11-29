@@ -53,11 +53,12 @@
           <select id="model">
             <option value="KittenML/kitten-tts-2-nano">KittenTTS 2 nano · fastest (default)</option>
             <option value="KittenML/kitten-tts-2-mini">KittenTTS 2 mini · richer</option>
-            <option value="KittenML/kitten-tts-2">KittenTTS 2 · best quality, slow on CPU</option>
+            <option value="KittenML/kitten-tts-2">KittenTTS 2 · best quality, slow on CPU · Stellon Labs Community License</option>
             <option value="KittenML/kitten-tts-mini-0.8">KittenTTS mini 0.8 · legacy</option>
             <option value="KittenML/kitten-tts-nano-0.8">KittenTTS nano 0.8 · legacy</option>
             <option value="__custom">Custom Hugging Face id…</option>
           </select>
+          <div class="hint" id="modelLicense"></div>
           <input id="modelCustom" placeholder="org/model-id" hidden>
           <div class="hint" id="modelState"></div>
         </div>
@@ -109,7 +110,8 @@ kittenvoice status</pre>
     <!-- ABOUT -->
     <section id="about" class="page">
       <h1>About</h1>
-      <p class="sub">KittenVoice <span id="ver"></span> — an open-source voice companion for coding agents, powered by <a href="https://github.com/KittenML/KittenTTS">KittenTTS</a>.</p>
+      <p class="sub">KittenVoice <span id="ver"></span> — an open-source voice companion for coding agents. <b>Powered by KittenML</b>: speech by <a href="https://github.com/KittenML/KittenTTS">KittenTTS</a>.</p>
+      <p class="hint">KittenTTS and the default kitten-tts-2-nano model are Apache-2.0. The optional KittenTTS 2 model is under the <a href="https://huggingface.co/KittenML/kitten-tts-2/blob/main/LICENSE.md">Stellon Labs Community License</a> (research, non-commercial and limited commercial use; commercial users must register with Stellon Labs). KittenVoice is independent and not affiliated with KittenML or Stellon Labs. See NOTICE in the repository.</p>
       <p>Source, issues and docs: <a href="https://github.com/yadev64/kittenvoice">github.com/yadev64/kittenvoice</a></p>
       <p class="hint">Local API on 127.0.0.1 only · settings in ~/.kittenvoice/settings.json · logs in ~/.kittenvoice/logs</p>
     </section>

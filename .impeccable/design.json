@@ -1,0 +1,828 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T23:40:14+00:00",
+  "title": "Design System: KittenVoice",
+  "extensions": {
+    "colorMeta": {
+      "cream-ground": {
+        "role": "neutral",
+        "displayName": "Cream Ground",
+        "canonical": "#fff8f3",
+        "oklch": "oklch(98.3% 0.010 58.2)",
+        "tonalRamp": [
+          "#0d0b09",
+          "#282422",
+          "#45413e",
+          "#65605c",
+          "#87817d",
+          "#a9a4a0",
+          "#ccc8c5",
+          "#f1eeeb"
+        ]
+      },
+      "peach-surface": {
+        "role": "neutral",
+        "displayName": "Peach Surface",
+        "canonical": "#fdece4",
+        "oklch": "oklch(95.4% 0.021 47.0)",
+        "tonalRamp": [
+          "#0f0a08",
+          "#2b231f",
+          "#4a3f3a",
+          "#6b5e58",
+          "#8d7f78",
+          "#aea29c",
+          "#d1c7c2",
+          "#f5ece9"
+        ]
+      },
+      "plum-ink": {
+        "role": "neutral",
+        "displayName": "Plum Ink",
+        "canonical": "#2b1d24",
+        "oklch": "oklch(25.1% 0.025 347.6)",
+        "tonalRamp": [
+          "#0f090c",
+          "#2b2226",
+          "#4a3e44",
+          "#6c5c64",
+          "#8e7d85",
+          "#afa0a7",
+          "#d2c5cb",
+          "#f5ebf0"
+        ]
+      },
+      "dusk-muted": {
+        "role": "neutral",
+        "displayName": "Dusk Muted",
+        "canonical": "#7a5b66",
+        "oklch": "oklch(50.7% 0.044 355.6)",
+        "tonalRamp": [
+          "#12070b",
+          "#301f26",
+          "#513b43",
+          "#755862",
+          "#977983",
+          "#b89da6",
+          "#d9c2ca",
+          "#fbe9ef"
+        ]
+      },
+      "kitten-pink": {
+        "role": "primary",
+        "displayName": "Kitten Pink",
+        "canonical": "#e0466c",
+        "oklch": "oklch(62.2% 0.191 10.0)",
+        "tonalRamp": [
+          "#260004",
+          "#500017",
+          "#7d032f",
+          "#ad1f4a",
+          "#d5496a",
+          "#f27990",
+          "#ffa7b7",
+          "#ffd5e0"
+        ]
+      },
+      "action-ink": {
+        "role": "neutral",
+        "displayName": "Action Ink",
+        "canonical": "#111111",
+        "oklch": "oklch(17.8% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "plum-night": {
+        "role": "neutral",
+        "displayName": "Plum Night",
+        "canonical": "#2b1d24",
+        "oklch": "oklch(25.1% 0.025 347.6)",
+        "tonalRamp": [
+          "#0f090c",
+          "#2b2226",
+          "#4a3e44",
+          "#6c5c64",
+          "#8e7d85",
+          "#afa0a7",
+          "#d2c5cb",
+          "#f5ebf0"
+        ]
+      },
+      "plum-night-surface": {
+        "role": "neutral",
+        "displayName": "Plum Night Surface",
+        "canonical": "#382a30",
+        "oklch": "oklch(30.3% 0.023 351.0)",
+        "tonalRamp": [
+          "#0f090c",
+          "#2b2226",
+          "#4a3e43",
+          "#6b5c63",
+          "#8d7d84",
+          "#afa1a6",
+          "#d1c5ca",
+          "#f5ebef"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#fff8f3",
+        "oklch": "oklch(98.3% 0.010 58.2)",
+        "tonalRamp": [
+          "#0d0b09",
+          "#282422",
+          "#45413e",
+          "#65605c",
+          "#87817d",
+          "#a9a4a0",
+          "#ccc8c5",
+          "#f1eeeb"
+        ]
+      },
+      "night-muted": {
+        "role": "neutral",
+        "displayName": "Night Muted",
+        "canonical": "#a89d9d",
+        "oklch": "oklch(70.5% 0.013 17.5)",
+        "tonalRamp": [
+          "#0e0a0a",
+          "#292324",
+          "#474040",
+          "#685f5f",
+          "#898080",
+          "#aba3a3",
+          "#cec7c7",
+          "#f3eded"
+        ]
+      },
+      "kitten-peach": {
+        "role": "secondary",
+        "displayName": "Kitten Peach",
+        "canonical": "#ffe3c4",
+        "oklch": "oklch(93.1% 0.051 70.0)",
+        "tonalRamp": [
+          "#120902",
+          "#2f2213",
+          "#503e2a",
+          "#735d44",
+          "#957e64",
+          "#b6a18a",
+          "#d7c6b3",
+          "#faecdd"
+        ]
+      },
+      "kitten-blush": {
+        "role": "secondary",
+        "displayName": "Kitten Blush",
+        "canonical": "#ffb3c2",
+        "oklch": "oklch(84.2% 0.090 6.2)",
+        "tonalRamp": [
+          "#1a0308",
+          "#3c1821",
+          "#61313c",
+          "#894c5a",
+          "#ad6d7a",
+          "#cc939e",
+          "#ebbac3",
+          "#ffe3ea"
+        ]
+      },
+      "kitten-widget-ink": {
+        "role": "secondary",
+        "displayName": "Kitten Widget Ink",
+        "canonical": "#4a2532",
+        "oklch": "oklch(31.9% 0.058 358.5)",
+        "tonalRamp": [
+          "#15060b",
+          "#341d25",
+          "#563842",
+          "#7b5461",
+          "#9e7582",
+          "#be9aa4",
+          "#dfc0c9",
+          "#ffe7ee"
+        ]
+      },
+      "kitten-accent": {
+        "role": "secondary",
+        "displayName": "Kitten Accent",
+        "canonical": "#ff6f8e",
+        "oklch": "oklch(72.4% 0.177 9.3)",
+        "tonalRamp": [
+          "#240004",
+          "#4d0019",
+          "#791032",
+          "#a8294d",
+          "#d04f6d",
+          "#ed7d92",
+          "#ffaab9",
+          "#ffd7e2"
+        ]
+      },
+      "owl-indigo": {
+        "role": "secondary",
+        "displayName": "Owl Indigo",
+        "canonical": "#2c2a5a",
+        "oklch": "oklch(31.4% 0.084 282.3)",
+        "tonalRamp": [
+          "#09081c",
+          "#21213e",
+          "#3d3d64",
+          "#5a5b8c",
+          "#7b7db0",
+          "#9ea0ce",
+          "#c3c6ec",
+          "#eaecff"
+        ]
+      },
+      "owl-plum": {
+        "role": "secondary",
+        "displayName": "Owl Plum",
+        "canonical": "#7b5fae",
+        "oklch": "oklch(54.8% 0.122 298.7)",
+        "tonalRamp": [
+          "#0f0420",
+          "#2b1a45",
+          "#49346d",
+          "#6a5198",
+          "#8c72bd",
+          "#ad98d9",
+          "#cfbff6",
+          "#f3e6ff"
+        ]
+      },
+      "dog-sky": {
+        "role": "secondary",
+        "displayName": "Dog Sky",
+        "canonical": "#bfe7ff",
+        "oklch": "oklch(90.7% 0.053 234.5)",
+        "tonalRamp": [
+          "#020d14",
+          "#132833",
+          "#2b4655",
+          "#456679",
+          "#65889c",
+          "#8caabc",
+          "#b5cddc",
+          "#def2fe"
+        ]
+      },
+      "dog-cream": {
+        "role": "secondary",
+        "displayName": "Dog Cream",
+        "canonical": "#fff1c7",
+        "oklch": "oklch(95.9% 0.056 91.8)",
+        "tonalRamp": [
+          "#0f0b01",
+          "#2b240f",
+          "#4a4126",
+          "#6c613e",
+          "#8e825e",
+          "#afa586",
+          "#d1c9af",
+          "#f5eeda"
+        ]
+      },
+      "dog-ink": {
+        "role": "secondary",
+        "displayName": "Dog Ink",
+        "canonical": "#203547",
+        "oklch": "oklch(32.0% 0.042 245.5)",
+        "tonalRamp": [
+          "#050c13",
+          "#1a2631",
+          "#334453",
+          "#4f6476",
+          "#6f8599",
+          "#95a8b9",
+          "#bbcbda",
+          "#e4f0fc"
+        ]
+      },
+      "buddy-periwinkle": {
+        "role": "secondary",
+        "displayName": "Buddy Periwinkle",
+        "canonical": "#cdd8ff",
+        "oklch": "oklch(88.6% 0.055 272.8)",
+        "tonalRamp": [
+          "#080a17",
+          "#1f2436",
+          "#3a4159",
+          "#57607f",
+          "#7881a2",
+          "#9ca4c1",
+          "#c1c8e1",
+          "#e8eeff"
+        ]
+      },
+      "buddy-orchid": {
+        "role": "secondary",
+        "displayName": "Buddy Orchid",
+        "canonical": "#f7d3f1",
+        "oklch": "oklch(90.6% 0.056 331.6)",
+        "tonalRamp": [
+          "#120710",
+          "#2f1f2d",
+          "#50394d",
+          "#73566f",
+          "#957791",
+          "#b69bb2",
+          "#d8c1d4",
+          "#fae8f7"
+        ]
+      },
+      "robot-steel": {
+        "role": "secondary",
+        "displayName": "Robot Steel",
+        "canonical": "#2a3442",
+        "oklch": "oklch(32.2% 0.029 256.8)",
+        "tonalRamp": [
+          "#080b11",
+          "#1f252e",
+          "#3a434e",
+          "#586271",
+          "#788392",
+          "#9ca6b3",
+          "#c2cad5",
+          "#e9eff8"
+        ]
+      },
+      "robot-slate": {
+        "role": "secondary",
+        "displayName": "Robot Slate",
+        "canonical": "#5b6b80",
+        "oklch": "oklch(52.2% 0.039 255.3)",
+        "tonalRamp": [
+          "#060b13",
+          "#1d2631",
+          "#374352",
+          "#546276",
+          "#748498",
+          "#99a6b8",
+          "#bfcad9",
+          "#e6effb"
+        ]
+      },
+      "orb-deep": {
+        "role": "secondary",
+        "displayName": "Orb Deep",
+        "canonical": "#0d1828",
+        "oklch": "oklch(20.8% 0.036 257.7)",
+        "tonalRamp": [
+          "#070b13",
+          "#1e2630",
+          "#394351",
+          "#566274",
+          "#768397",
+          "#9aa6b7",
+          "#c0cad8",
+          "#e7effb"
+        ]
+      },
+      "orb-void": {
+        "role": "secondary",
+        "displayName": "Orb Void",
+        "canonical": "#060b14",
+        "oklch": "oklch(14.9% 0.022 259.6)",
+        "tonalRamp": [
+          "#090b10",
+          "#21252c",
+          "#3d424b",
+          "#5b626d",
+          "#7b838f",
+          "#9fa5b0",
+          "#c4c9d2",
+          "#eaeff6"
+        ]
+      },
+      "hud-cyan": {
+        "role": "tertiary",
+        "displayName": "HUD Cyan",
+        "canonical": "#38e1ff",
+        "oklch": "oklch(84.0% 0.136 212.9)",
+        "tonalRamp": [
+          "#00101b",
+          "#002e3e",
+          "#004f63",
+          "#00728b",
+          "#0095af",
+          "#42b6cd",
+          "#83d8eb",
+          "#bbfbff"
+        ]
+      },
+      "hud-ink": {
+        "role": "tertiary",
+        "displayName": "HUD Ink",
+        "canonical": "#dff6ff",
+        "oklch": "oklch(95.9% 0.027 223.2)",
+        "tonalRamp": [
+          "#060c0f",
+          "#1c272b",
+          "#36454a",
+          "#52656c",
+          "#73868d",
+          "#98a8af",
+          "#beccd1",
+          "#e6f1f5"
+        ]
+      },
+      "owl-stage-top": {
+        "role": "neutral",
+        "displayName": "Owl Stage Top",
+        "canonical": "#fdece4",
+        "oklch": "oklch(95.4% 0.021 47.0)",
+        "tonalRamp": [
+          "#0f0a08",
+          "#2b231f",
+          "#4a3f3a",
+          "#6b5e58",
+          "#8d7f78",
+          "#aea29c",
+          "#d1c7c2",
+          "#f5ece9"
+        ]
+      },
+      "owl-stage-bottom": {
+        "role": "neutral",
+        "displayName": "Owl Stage Bottom",
+        "canonical": "#fff4ec",
+        "oklch": "oklch(97.4% 0.016 58.6)",
+        "tonalRamp": [
+          "#0e0a08",
+          "#292420",
+          "#47413c",
+          "#685f59",
+          "#89807a",
+          "#aba39d",
+          "#cec8c3",
+          "#f3ede9"
+        ]
+      },
+      "coffee-stage-top": {
+        "role": "neutral",
+        "displayName": "Coffee Stage Top",
+        "canonical": "#fff1c7",
+        "oklch": "oklch(95.9% 0.056 91.8)",
+        "tonalRamp": [
+          "#0f0b01",
+          "#2b240f",
+          "#4a4126",
+          "#6c613e",
+          "#8e825e",
+          "#afa586",
+          "#d1c9af",
+          "#f5eeda"
+        ]
+      },
+      "coffee-stage-bottom": {
+        "role": "neutral",
+        "displayName": "Coffee Stage Bottom",
+        "canonical": "#ffd9cc",
+        "oklch": "oklch(91.4% 0.046 39.8)",
+        "tonalRamp": [
+          "#130805",
+          "#32201a",
+          "#533c34",
+          "#77594f",
+          "#9a7a6f",
+          "#ba9e94",
+          "#dbc3bb",
+          "#fdeae3"
+        ]
+      },
+      "session-live": {
+        "role": "tertiary",
+        "displayName": "Session Live Green",
+        "canonical": "#2fbf6c",
+        "oklch": "oklch(71.1% 0.169 152.7)",
+        "tonalRamp": [
+          "#001300",
+          "#003205",
+          "#00541a",
+          "#007930",
+          "#039c52",
+          "#5bbd7c",
+          "#91dea7",
+          "#c5ffd4"
+        ]
+      },
+      "coffee-yellow": {
+        "role": "tertiary",
+        "displayName": "Coffee Yellow",
+        "canonical": "#ffdd00",
+        "oklch": "oklch(89.9% 0.186 97.9)",
+        "tonalRamp": [
+          "#160800",
+          "#352200",
+          "#583f00",
+          "#7c5e00",
+          "#9f8000",
+          "#bea514",
+          "#deca6b",
+          "#fff0a8"
+        ]
+      },
+      "coffee-ink": {
+        "role": "tertiary",
+        "displayName": "Coffee Ink",
+        "canonical": "#0d0c22",
+        "oklch": "oklch(17.0% 0.045 282.6)",
+        "tonalRamp": [
+          "#0a0a14",
+          "#232333",
+          "#3f4054",
+          "#5d5f79",
+          "#7e809b",
+          "#a1a3bb",
+          "#c6c7dc",
+          "#ecedfd"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The hero h1 and the closing heading only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings (h2)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Tour rows, fact headings, card titles; 18px below 1024."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The line under a section heading, max 60ch; 18px below 1024."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text; widget captions run 14px/21px inside the panel."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Widget status, session state, history times, badges."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Code blocks, the terminal mock (13px/1.6), measured figures, the Orb's HUD."
+      }
+    },
+    "shadows": [
+      {
+        "name": "widget-float",
+        "value": "0 16px 36px rgba(60, 20, 40, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.45)",
+        "purpose": "The Normal panel; the inset highlight is its gloss."
+      },
+      {
+        "name": "bubble-float",
+        "value": "0 10px 24px rgba(32, 53, 71, 0.28)",
+        "purpose": "The Mini bubble on the dog's gradient."
+      },
+      {
+        "name": "terminal-float",
+        "value": "0 12px 30px rgba(32, 53, 71, 0.14)",
+        "purpose": "The terminal mock in the Mini chapter."
+      },
+      {
+        "name": "pill-rest",
+        "value": "0 6px 18px rgba(60, 20, 40, 0.12)",
+        "purpose": "The play pill at rest."
+      },
+      {
+        "name": "pill-hover",
+        "value": "0 10px 24px rgba(60, 20, 40, 0.16)",
+        "purpose": "The play pill lifted on hover."
+      },
+      {
+        "name": "card-hover",
+        "value": "0 10px 22px rgba(43, 29, 36, 0.14)",
+        "purpose": "A cast card lifting on hover; cards are flat at rest."
+      },
+      {
+        "name": "speech",
+        "value": "0 8px 20px rgba(43, 29, 36, 0.2)",
+        "purpose": "The pet's speech balloon."
+      },
+      {
+        "name": "speaking-ring",
+        "value": "0 0 0 2px color-mix(in srgb, var(--session) 55%, transparent)",
+        "purpose": "State: the session row rings in its session colour while it speaks (6px at 45% on the bubble)."
+      },
+      {
+        "name": "selected-ring",
+        "value": "0 0 0 3px #fff8f3, 0 0 0 5px #2b1d24",
+        "purpose": "The picked cast card."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-ui",
+        "value": "cubic-bezier(.2, .8, .2, 1) 180ms",
+        "purpose": "The kit's one UI ease: colour and border changes on buttons, nav underline."
+      },
+      {
+        "name": "ease-spring",
+        "value": "cubic-bezier(.22, 1, .36, 1)",
+        "purpose": "Lifts and pops: play pill (180ms), Mini bubble hover, speech balloon (250ms, from scale 0.6), hint pulse."
+      },
+      {
+        "name": "ease-card",
+        "value": "cubic-bezier(.2, .7, .2, 1)",
+        "purpose": "Cast card lift (200ms) and still zoom (350ms)."
+      },
+      {
+        "name": "press",
+        "value": "scale(.94 to .985) over 120ms",
+        "purpose": "Every pressable settles slightly on :active."
+      },
+      {
+        "name": "pet-dust",
+        "value": "kv-puff 0.55s ease-out",
+        "purpose": "Four-puff dust on the pet's landing."
+      },
+      {
+        "name": "hud-spin",
+        "value": "rotate 360deg linear, 18s and 9s reverse",
+        "purpose": "The Orb's HUD rings only."
+      },
+      {
+        "name": "play-hint",
+        "value": "kv-hint 1.6s ease-spring, 2 iterations, 0.4s delay",
+        "purpose": "Points at the play disc until a voice has played."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Stops HUD spin, card/pill transitions and the hint pulse; avatars hold still unless speaking."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "max-width 639px"
+      },
+      {
+        "name": "tablet",
+        "value": "640px"
+      },
+      {
+        "name": "desktop",
+        "value": "1024px"
+      },
+      {
+        "name": "wide",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The page's one filled action, always 'Copy the install prompt'.",
+      "html": "<button class=\"ds-btn-primary\">Copy the install prompt</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 24px;border-radius:999px;border:1px solid transparent;background:#e0466c;color:#111111;font:500 16px/1 Urbanist,system-ui,sans-serif;cursor:pointer;transition:background-color 180ms cubic-bezier(.2,.8,.2,1)}.ds-btn-primary:hover{background:color-mix(in oklab,#e0466c 86%,#2b1d24)}.ds-btn-primary:active{transform:translateY(1px) scale(.985)}.ds-btn-primary:focus-visible{outline:2px solid #e0466c;outline-offset:2px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Tonal companion to the primary: the ground tinted with ink, no outline.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">View on GitHub</a>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;height:44px;padding:0 24px;border-radius:999px;border:1px solid transparent;background:color-mix(in oklab,#2b1d24 8%,#fff8f3);color:#2b1d24;font:500 16px/1 Urbanist,system-ui,sans-serif;text-decoration:none;transition:background-color 180ms cubic-bezier(.2,.8,.2,1)}.ds-btn-secondary:hover{background:color-mix(in oklab,#2b1d24 14%,#fff8f3)}.ds-btn-secondary:focus-visible{outline:2px solid #e0466c;outline-offset:2px}"
+    },
+    {
+      "name": "Coffee Button",
+      "kind": "button",
+      "refersTo": "button-coffee",
+      "description": "Buy Me a Coffee's own yellow; the only place it appears.",
+      "html": "<a class=\"ds-btn-coffee\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path d=\"M5 8h12l-1.5 11a2 2 0 0 1-2 1.7h-5a2 2 0 0 1-2-1.7z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M4 5h14\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>Buy me a coffee</a>",
+      "css": ".ds-btn-coffee{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 24px;border-radius:999px;border:1px solid #ffdd00;background:#ffdd00;color:#0d0c22;font:500 16px/1 Urbanist,system-ui,sans-serif;text-decoration:none;transition:background-color 180ms}.ds-btn-coffee:hover{background:#ffe433;border-color:#ffe433}.ds-btn-coffee:focus-visible{outline:2px solid #e0466c;outline-offset:2px}"
+    },
+    {
+      "name": "Play Pill",
+      "kind": "custom",
+      "refersTo": "play-pill",
+      "description": "The glossy control that makes a character speak; the disc turns pink while playing.",
+      "html": "<button class=\"ds-play\"><span class=\"ds-play__disc\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M8 5.5v13l10.5-6.5z\" fill=\"currentColor\"/></svg></span><span class=\"ds-play__words\"><span class=\"ds-play__main\">Play Kitten's voice</span><span class=\"ds-play__sub\">4.2 s, made by KittenTTS</span></span></button>",
+      "css": ".ds-play{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:8px 20px 8px 8px;border-radius:999px;border:1px solid color-mix(in oklab,#2b1d24 12%,transparent);background:rgba(255,255,255,.82);color:#2b1d24;box-shadow:0 6px 18px rgba(60,20,40,.12);font-family:Urbanist,system-ui,sans-serif;text-align:left;cursor:pointer;transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s,background-color .18s}.ds-play:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(60,20,40,.16);background:#fff}.ds-play:active{transform:scale(.97)}.ds-play:focus-visible{outline:2px solid #e0466c;outline-offset:2px}.ds-play__disc{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#2b1d24;color:#fff;transition:transform .2s}.ds-play:hover .ds-play__disc{transform:scale(1.06)}.ds-play__words{display:grid;gap:2px}.ds-play__main{font-size:16px;font-weight:600;line-height:20px}.ds-play__sub{font-size:13px;line-height:18px;color:#7a5b66}"
+    },
+    {
+      "name": "Widget Panel",
+      "kind": "custom",
+      "refersTo": "widget-panel",
+      "description": "The app's Normal-mode panel at true scale on the kitten gradient (abridged: head, stage, session row, caption).",
+      "html": "<div class=\"ds-kvw\"><div class=\"ds-kvw__head\"><span class=\"ds-kvw__pulse\"></span><b>KittenVoice</b><span class=\"ds-kvw__status\">Listening</span></div><div class=\"ds-kvw__stage\"><svg viewBox=\"0 0 100 100\" width=\"140\" height=\"140\" aria-hidden=\"true\"><circle cx=\"50\" cy=\"55\" r=\"34\" fill=\"#fff3ea\"/><path d=\"M22 35 30 10 44 26M78 35 70 10 56 26\" fill=\"#fff3ea\"/><circle cx=\"38\" cy=\"52\" r=\"4\" fill=\"#4a2532\"/><circle cx=\"62\" cy=\"52\" r=\"4\" fill=\"#4a2532\"/><ellipse cx=\"50\" cy=\"68\" rx=\"6\" ry=\"4\" fill=\"#ff6f8e\"/></svg></div><div class=\"ds-kvw__session\"><span class=\"ds-kvw__dot\"></span><b>web-app</b><span class=\"ds-kvw__state\">Speaking</span></div><p class=\"ds-kvw__caption\">Done. The tests pass and the pull request is open.</p></div>",
+      "css": ".ds-kvw{width:352px;border-radius:28px;overflow:hidden;background:linear-gradient(165deg,#ffe3c4,#ffb3c2);color:#4a2532;border:1px solid rgba(122,56,74,.16);box-shadow:0 16px 36px rgba(60,20,40,.22),inset 0 1px 0 rgba(255,255,255,.45);font-family:Urbanist,system-ui,sans-serif;padding-bottom:16px}.ds-kvw__head{display:flex;align-items:center;gap:8px;padding:14px 14px 0 18px;font-size:14px}.ds-kvw__pulse{width:8px;height:8px;border-radius:50%;background:#2fbf6c;box-shadow:0 0 0 3px rgba(47,191,108,.22)}.ds-kvw__status{font-size:13px}.ds-kvw__stage{height:180px;display:grid;place-items:center;background:radial-gradient(circle at 50% 52%,rgba(255,255,255,.6),rgba(255,255,255,0) 40%)}.ds-kvw__session{display:flex;align-items:center;gap:8px;margin:0 16px;padding:7px 12px;border-radius:14px;background:rgba(255,255,255,.5);border:1px solid rgba(122,56,74,.16);font-size:14px;box-shadow:0 0 0 2px color-mix(in srgb,hsl(205 85% 58%) 55%,transparent)}.ds-kvw__dot{width:8px;height:8px;border-radius:50%;background:hsl(205 85% 58%)}.ds-kvw__state{margin-left:auto;font-size:13px}.ds-kvw__caption{margin:10px 18px 0;font-size:14px;line-height:21px}"
+    },
+    {
+      "name": "Cast Card",
+      "kind": "card",
+      "refersTo": "cast-card",
+      "description": "One character on its own gradient; lifts on hover, double ring when picked.",
+      "html": "<button class=\"ds-cast\" aria-pressed=\"false\"><span class=\"ds-cast__still\"></span><span class=\"ds-cast__meta\"><b>Dog</b><span>Danny</span></span></button>",
+      "css": ".ds-cast{display:flex;flex-direction:column;width:200px;height:220px;padding:0;overflow:hidden;cursor:pointer;border-radius:20px;border:1px solid color-mix(in oklab,#203547 14%,transparent);background:linear-gradient(165deg,#bfe7ff,#fff1c7);color:#203547;font-family:Urbanist,system-ui,sans-serif;text-align:left;transition:transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .2s}.ds-cast:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(43,29,36,.14)}.ds-cast:active{transform:scale(.98)}.ds-cast[aria-pressed=true],.ds-cast:focus-visible{outline:none;box-shadow:0 0 0 3px #fff8f3,0 0 0 5px #2b1d24}.ds-cast__still{flex:1}.ds-cast__meta{display:flex;justify-content:space-between;align-items:baseline;padding:10px 14px 12px;background:color-mix(in srgb,#fff1c7 55%,rgba(255,255,255,.4))}.ds-cast__meta b{font-size:16px;font-weight:600}.ds-cast__meta span{font-size:14px;opacity:.85}"
+    },
+    {
+      "name": "Code Block",
+      "kind": "custom",
+      "refersTo": "code-block",
+      "description": "Install commands on plum ink with an in-place copy button.",
+      "html": "<div class=\"ds-code\"><pre>git clone https://github.com/yadev64/kittenvoice ~/.kittenvoice-app\ncd ~/.kittenvoice-app\nsh scripts/install.sh</pre><button class=\"ds-code__copy\" aria-label=\"Copy\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><rect x=\"8\" y=\"8\" width=\"12\" height=\"12\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/></svg></button></div>",
+      "css": ".ds-code{position:relative;border-radius:12px;background:#2b1d24;color:#fff8f3}.ds-code pre{margin:0;padding:24px 64px 24px 24px;font:14px/1.7 'DM Mono',ui-monospace,Menlo,monospace;white-space:pre-wrap}.ds-code__copy{position:absolute;top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center;border-radius:8px;border:1px solid rgba(255,248,243,.18);background:rgba(255,248,243,.08);color:#fff8f3;cursor:pointer;transition:background-color .15s,transform .12s}.ds-code__copy:hover{background:rgba(255,248,243,.18)}.ds-code__copy:active{transform:scale(.94)}.ds-code__copy:focus-visible{outline:2px solid #e0466c;outline-offset:2px}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "chip",
+      "description": "The 2D / 3D drawing-style switch in the cast stage, in the widget's panel tint.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\"><button role=\"radio\" aria-checked=\"true\">2D</button><button role=\"radio\" aria-checked=\"false\">3D</button></div>",
+      "css": ".ds-seg{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.5);border:1px solid rgba(122,56,74,.16)}.ds-seg button{min-width:52px;height:38px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:#4a2532;font:600 14px/1 Urbanist,system-ui,sans-serif;cursor:pointer;transition:background-color .2s,color .2s}.ds-seg button[aria-checked=true]{background:#4a2532;color:#ffb3c2}.ds-seg button:focus-visible{outline:2px solid #e0466c;outline-offset:2px}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Fixed opaque cream bar, one hairline, plain links with a growing underline, one filled action.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-nav__logo\" href=\"#\"><span class=\"ds-nav__mark\"></span>KittenVoice</a><nav class=\"ds-nav__links\"><a href=\"#\">Modes</a><a href=\"#\">Cast</a><a href=\"#\">Install</a><a href=\"#\">Privacy</a></nav><a class=\"ds-nav__cta\" href=\"#\">Copy the install prompt</a></header>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:48px;height:72px;padding:0 24px;background:#fff8f3;color:#2b1d24;border-bottom:1px solid color-mix(in oklab,#2b1d24 11%,transparent);font-family:Urbanist,system-ui,sans-serif}.ds-nav__logo{display:inline-flex;align-items:center;gap:8px;font:500 22px/1 Urbanist,system-ui,sans-serif;letter-spacing:-.02em;color:inherit;text-decoration:none}.ds-nav__mark{width:28px;height:28px;border-radius:50%;background:linear-gradient(165deg,#ffe3c4,#ffb3c2)}.ds-nav__links{display:flex;gap:8px;flex:1}.ds-nav__links a{position:relative;padding:0 12px;font-size:15px;color:inherit;text-decoration:none}.ds-nav__links a::before{content:'';position:absolute;left:12px;right:12px;bottom:-4px;height:2px;border-radius:2px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform 180ms cubic-bezier(.2,.8,.2,1)}.ds-nav__links a:hover::before,.ds-nav__links a:focus-visible::before{transform:scaleX(1);transform-origin:left}.ds-nav__cta{display:inline-flex;align-items:center;height:44px;padding:0 24px;border-radius:999px;background:#e0466c;color:#111;font:500 15px/1 Urbanist,system-ui,sans-serif;text-decoration:none}.ds-nav__cta:hover{background:color-mix(in oklab,#e0466c 86%,#2b1d24)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Companion's Desktop",
+    "overview": "**Creative North Star: \"The Companion's Desktop\"**\n\nThe page is a KittenVoice desktop, not a page about one. A warm cream field (the app's peach world, lightened) holds framed stages, and each stage is lit with one character's own two-stop gradient, exactly as that character's widget is lit in the app. Inside the stages sit the app's real parts at true scale: the glossy Normal panel with its 28px corners, the round Mini bubble, the Micro pet, coloured session dots. The page chrome (nav, headings, buttons, cards) is quiet and rounded so the characters carry the colour.\n\nDensity is one idea per screen: every section is a screen tall, a heading on the left line and one picture beside or below its words. Personality comes from the cast, not from decoration: the rounded Urbanist face, pill-shaped actions, and springy short motion echo the widget, while the page never adds effects the app does not have. The one tonal break is the Magic Orb: its Jarvis HUD (cyan rings, mono type) appears inside the Orb's own stage and nowhere else.\n\nThe marketing site's category default (a dark gradient dev-tool hero with a static screenshot) is the confirmed anti-reference. The page stays light and lets a live character speak first.",
+    "keyCharacteristics": [
+      "Warm cream page; character gradients confined to framed stages, never the page field.",
+      "The app's widget parts rebuilt at true scale (352 x 512 Normal panel) and live.",
+      "Rounded everywhere: pill actions, 20px cards, 28px widget panels.",
+      "One accent on the page chrome (kitten pink); every other colour belongs to a character.",
+      "Springy, short motion (180 to 400ms) that stops under reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The Framed Gradient Rule",
+        "body": "A character gradient lights a frame, a card, a widget or a bubble; it never becomes the page background. The page field is Cream Ground or Peach Surface, always.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Accent Rule",
+        "body": "Kitten Pink is the only accent the page chrome uses. A character's accent appears only inside that character's own parts.",
+        "section": "colors"
+      },
+      {
+        "name": "The HUD Stays Home Rule",
+        "body": "Cyan, mono-uppercase names and spinning rings belong to the Magic Orb's stage. Nowhere else on the page.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Face Rule",
+        "body": "Urbanist sets every heading, body line, button and widget label. A second sans or a serif never enters; DM Mono is the only other face and only for code, figures and the HUD.",
+        "section": "typography"
+      },
+      {
+        "name": "The Numbers Are Mono Rule",
+        "body": "Measured figures (the memory line) are set in DM Mono with tabular numerals at 0.92em, so a number reads as measured, not as marketing.",
+        "section": "typography"
+      },
+      {
+        "name": "The Only Windows Float Rule",
+        "body": "Shadows belong to the app's objects (widget, bubble, terminal, pill, pet balloon). Page sections, frames and the nav stay flat; a card earns a shadow only on hover.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Warm Shadow Rule",
+        "body": "Every shadow is tinted with its world's ink (rgba of plum or slate), never pure black.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep the page field Cream Ground (`#fff8f3`) or Peach Surface (`#fdece4`) and put character gradients only inside frames, cards, widgets and bubbles, at 165deg.",
+      "**Do** show the app's real parts at true scale (the 352 x 512 panel, 28px corners) and scale the whole object down only when its frame cannot hold it.",
+      "**Do** make every action a pill (999px) with Kitten Pink as the single filled colour and near-black ink on it.",
+      "**Do** tint every shadow with its world's ink and keep it diffuse (16 to 36px blur, 0.12 to 0.28 alpha).",
+      "**Do** use springy, short motion: `cubic-bezier(.22, 1, .36, 1)` at 180 to 250ms for lifts and pops, the kit ease `cubic-bezier(.2, .8, .2, 1)` at 180ms for colour changes, and still everything under `prefers-reduced-motion`.",
+      "**Do** set code, terminal text and measured figures in DM Mono; everything else in Urbanist.",
+      "**Do** colour a session by its own dot and ring; the colour identifies the session, never decorates."
+    ],
+    "donts": [
+      "**Don't** paint a character gradient, or any dark gradient, across the page background or the hero field.",
+      "**Don't** use the HUD's cyan, mono-uppercase names or rings outside the Magic Orb's stage.",
+      "**Don't** add a second accent to the page chrome; character accents stay inside their own parts.",
+      "**Don't** put shadows on sections, frames or the nav; only the app's floating objects and hovered cards lift.",
+      "**Don't** invent social proof: no star counts, user numbers, testimonials or logos; the only figures are measured ones (about 210 MB idle, about 440 MB loaded).",
+      "**Don't** use coffee yellow anywhere but the Buy Me a Coffee button."
+    ]
+  }
+}

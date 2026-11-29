@@ -62,7 +62,7 @@ See [INSTALL.md](INSTALL.md) for details and troubleshooting.
 | `kittenvoice status` · `doctor` | What's running, and what's missing |
 | `kittenvoice install-hooks` / `uninstall-hooks` | Connect or disconnect Claude Code and OpenCode |
 
-In the widget: drag it anywhere, click the character to poke it, double-click the Mini bubble to expand it, and right-click for a menu (modes, mute, settings, quit).
+In the widget: drag it anywhere, click the character to poke it, double-click the Mini bubble or the Micro pet to bring back the full widget, and right-click for a menu (modes, mute, settings, quit).
 The tray / menu-bar icon has every option.
 
 ## How it works
@@ -116,6 +116,11 @@ This project is built spec-first with [spec-kit](https://github.com/github/spec-
 `.specify/memory/constitution.md`, and the design is in `specs/`. New characters are welcome. Each one is a
 single file per style that follows [`contracts/avatar-rig.md`](specs/001-floating-voice-companion/contracts/avatar-rig.md).
 
-## License
+## License and credits
 
-MIT. KittenTTS models are licensed by their authors; see [KittenML/KittenTTS](https://github.com/KittenML/KittenTTS).
+KittenVoice is MIT-licensed. **Powered by KittenML**: speech comes from [KittenTTS](https://github.com/KittenML/KittenTTS)
+(Apache-2.0). The default `kitten-tts-2-nano` model is Apache-2.0. The optional large `kitten-tts-2` model is under the
+[Stellon Labs Community License](https://huggingface.co/KittenML/kitten-tts-2/blob/main/LICENSE.md), which allows
+research, non-commercial and limited commercial use; read it before you select that model. KittenVoice is an
+independent project, not affiliated with KittenML or Stellon Labs, and downloads models from Hugging Face rather
+than redistributing them. See [NOTICE](NOTICE).
