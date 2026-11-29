@@ -44,7 +44,7 @@ to talk). Controlled from the widget, tray, settings window, a `kittenvoice` CLI
 - Voices: KittenTTS 2 nano (default) and other KittenTTS models; English voices Eleanor, Martha, Serena, Iris, Grace,
   Edith, Otis, Vincent, Max, Danny, plus de/es/it/pt/ru/hi/fr voices.
 - Character → voice: Kitten Serena, Owl Edith, Dog Danny, Buddy Grace, Robot Max, Orb Otis.
-- Memory (macOS physical footprint): ~210 MB idle with the engine released, ~440 MB with it loaded.
+- Memory (macOS physical footprint): ~210 MB idle with the engine released, ~400 MB with it loaded.
 - Repo: https://github.com/yadev64/kittenvoice · License MIT.
 - Undecided: Buy Me a Coffee link (placeholder until the owner provides it); custom domain.
 

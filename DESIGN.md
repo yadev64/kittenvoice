@@ -315,5 +315,5 @@ The real pet brain running on the browser window's bottom edge: a 64px character
 - **Don't** use the HUD's cyan, mono-uppercase names or rings outside the Magic Orb's stage.
 - **Don't** add a second accent to the page chrome; character accents stay inside their own parts.
 - **Don't** put shadows on sections, frames or the nav; only the app's floating objects and hovered cards lift.
-- **Don't** invent social proof: no star counts, user numbers, testimonials or logos; the only figures are measured ones (about 210 MB idle, about 440 MB loaded).
+- **Don't** invent social proof: no star counts, user numbers, testimonials or logos; the only figures are measured ones (about 210 MB idle, about 400 MB loaded).
 - **Don't** use coffee yellow anywhere but the Buy Me a Coffee button.

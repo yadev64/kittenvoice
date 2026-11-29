@@ -1,9 +1,11 @@
 """Memory trims for KittenTTS, applied before the model loads.
 
 KittenTTS 2's English frontend builds a neural (BART) pronunciation fallback eagerly, which imports torch and
-transformers and costs ~600 MB of RAM, although it is only consulted for words missing from both misaki's lexicon
-and CMUdict. Here that fallback is made lazy: the BART model loads the first time such a word appears, and the
-common case stays light. Behaviour is unchanged.
+transformers and costs ~260-600 MB of RAM. It is only consulted for words missing from both misaki's lexicon and
+CMUdict, but agent replies are full of those (identifiers like `dblClick`, `pnpm`, `useEffect`), so in practice it
+loaded in nearly every session. Here it is replaced by a light rule-based fallback (`light_g2p`): split developer
+names into parts, look each part up in CMUdict, spell out what is left. Torch never loads for the ONNX voices.
+Set KITTENVOICE_NEURAL_G2P=1 to get the library's BART guesses back (loaded on first use).
 """
 import json
 import os
@@ -41,7 +43,13 @@ def make_bart_lazy():
             # Unknown layout: fall back to the library's own eager loading.
             original_init(self, model_dir, cmu_lexicon)
 
+    neural = os.environ.get("KITTENVOICE_NEURAL_G2P") == "1"
+
     def lazy_bart(self, word):
+        if not neural:
+            if word not in self._memo:
+                self._memo[word] = light_g2p(word, self._cmu)
+            return self._memo[word]
         if self.model is None:
             allow_torch()
             import torch
@@ -55,6 +63,92 @@ def make_bart_lazy():
     Fallback._bart = lazy_bart
     Fallback._kittenvoice_lazy = True
     return True
+
+
+# Letter names in misaki's US alphabet, for spelling out initialisms and unpronounceable leftovers.
+LETTERS = {
+    "a": "ˈA", "b": "bˈi", "c": "sˈi", "d": "dˈi", "e": "ˈi", "f": "ˈɛf", "g": "ʤˈi", "h": "ˈAʧ", "i": "ˈI",
+    "j": "ʤˈA", "k": "kˈA", "l": "ˈɛl", "m": "ˈɛm", "n": "ˈɛn", "o": "ˈO", "p": "pˈi", "q": "kjˈu", "r": "ˈɑɹ",
+    "s": "ˈɛs", "t": "tˈi", "u": "jˈu", "v": "vˈi", "w": "dˈʌbəljˌu", "x": "ˈɛks", "y": "wˈI", "z": "zˈi",
+}
+_VOWELS = set("aeiouy")
+# camelCase / PascalCase / ALLCAPS runs: "parseHTTPResponse" -> parse, HTTP, Response
+_PARTS = re.compile(r"[A-Z]+(?=[A-Z][a-z])|[A-Z]?[a-z]+|[A-Z]+|[a-z]+")
+
+
+def spell(word):
+    return " ".join(LETTERS[c] for c in word.lower() if c in LETTERS)
+
+
+def light_g2p(word, lookup):
+    """Phonemes for a word missing from the lexicons, without a neural model.
+    `lookup(w)` returns CMUdict phonemes or None."""
+    parts = _PARTS.findall(word) or [word]
+    if len(parts) > 1:
+        return " ".join(lookup(p) or light_g2p(p, lookup) for p in parts)
+    w = parts[0]
+    ps = lookup(w)
+    if ps:
+        return ps
+    low = w.lower()
+    # Initialisms (API, CLI, JSON) and vowel-less runs (pnpm, dbl, npm) are spelled.
+    if (w.isupper() and len(w) <= 5) or not (set(low) & _VOWELS) or len(low) <= 2:
+        return spell(low)
+    return _rhyme(low, lookup) or _segment(low, lookup)
+
+
+# Consonant onsets and their phonemes, for borrowing a rhyme ("vite" -> "kite" with a v).
+_ONSETS = {
+    "sch": "sk", "chr": "kɹ", "thr": "θɹ", "shr": "ʃɹ", "str": "stɹ", "spr": "spɹ", "spl": "spl", "scr": "skɹ",
+    "ch": "ʧ", "sh": "ʃ", "th": "θ", "ph": "f", "wh": "w", "qu": "kw", "kn": "n", "wr": "ɹ",
+    "bl": "bl", "br": "bɹ", "cl": "kl", "cr": "kɹ", "dr": "dɹ", "fl": "fl", "fr": "fɹ", "gl": "ɡl", "gr": "ɡɹ",
+    "pl": "pl", "pr": "pɹ", "sc": "sk", "sk": "sk", "sl": "sl", "sm": "sm", "sn": "sn", "sp": "sp", "st": "st",
+    "sw": "sw", "tr": "tɹ", "tw": "tw",
+    "b": "b", "c": "k", "d": "d", "f": "f", "g": "ɡ", "h": "h", "j": "ʤ", "k": "k", "l": "l", "m": "m", "n": "n",
+    "p": "p", "r": "ɹ", "s": "s", "t": "t", "v": "v", "w": "w", "x": "z", "z": "z",
+}
+_DONORS = [("b", "b"), ("d", "d"), ("f", "f"), ("h", "h"), ("k", "k"), ("l", "l"), ("m", "m"), ("n", "n"),
+           ("p", "p"), ("r", "ɹ"), ("s", "s"), ("t", "t"), ("w", "w"), ("g", "ɡ")]
+
+
+def _rhyme(w, lookup):
+    """Say a short unknown word like a dictionary word that rhymes with it: swap the leading consonants."""
+    if len(w) > 8:
+        return None
+    onset = next((o for o in sorted(_ONSETS, key=len, reverse=True) if w.startswith(o)), "")
+    rime = w[len(onset):]
+    if len(rime) < 2 or rime[0] not in _VOWELS:
+        return None
+    for letter, ph in _DONORS:
+        donor = lookup(letter + rime)
+        if donor and donor.startswith(ph):
+            return _ONSETS.get(onset, "") + donor[len(ph):]
+    return None
+
+
+def _segment(w, lookup, max_len=40):
+    """Split a lower-case run into dictionary words where possible ("dblclick" -> d b l + click), spelling the rest.
+    Dynamic programming over split points: a dictionary piece (3+ letters) costs 1, a spelled letter costs 2."""
+    if len(w) > max_len:
+        return " ".join(_segment(w[i:i + max_len], lookup) for i in range(0, len(w), max_len))
+    n = len(w)
+    best = [(0, None)] + [(float("inf"), None)] * n  # (cost, (start, phonemes))
+    for end in range(1, n + 1):
+        c, _ = best[end - 1]
+        if c + 2 < best[end][0]:
+            best[end] = (c + 2, (end - 1, LETTERS.get(w[end - 1], "")))
+        for start in range(0, end - 2):
+            if best[start][0] + 1 < best[end][0]:
+                ps = lookup(w[start:end])
+                if ps:
+                    best[end] = (best[start][0] + 1, (start, ps))
+    out, i = [], n
+    while i > 0:
+        start, ps = best[i][1]
+        if ps:
+            out.append(ps)
+        i = start
+    return " ".join(reversed(out))
 
 
 def hide_torch():

@@ -20,7 +20,7 @@ audio and shows **which session is talking**. Type your next prompt and it stops
   - **Mini**: a small bubble with a session badge.
   - **Micro**: a tiny character lives on your taskbar. It walks back and forth, notices your mouse, chases it and pounces, reacts when you click it, and stops to talk when an agent speaks. Pick it up and carry it anywhere; let go (or flick it) and it falls, bounces and dusts itself off.
 - 🎙 **Each character has its own voice**: Kitten → Serena, Owl → Edith, Dog → Danny, Buddy → Grace, Robot → Max, Orb → Otis (picked by measured pitch and expressiveness). Choose any other voice in Settings.
-- 🪶 **Light on memory**: about 210 MB while quiet, about 440 MB while the voice engine is loaded (macOS physical footprint). The engine releases itself after 15 quiet minutes and wakes on the next reply.
+- 🪶 **Light on memory**: about 210 MB while quiet, about 400 MB while the voice engine is loaded (macOS physical footprint). The engine releases itself after 15 quiet minutes and wakes on the next reply.
 - 🔒 **Local and private**: speech runs on your CPU. The API listens on `127.0.0.1` only and refuses browser requests.
 - 🖥 **macOS, Windows and Linux**: one Electron app with the same behaviour everywhere.
 - 🎛 **Settings**: pick the model, language, voice and speed, then hit **Test**. Also: accent colour, stop shortcut, launch at login, and per-agent switches.

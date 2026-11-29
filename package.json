@@ -19,7 +19,8 @@
     "start": "electron .",
     "test": "node --test tests/unit/ tests/contract/",
     "engine:sync": "uv sync --project engine",
-    "engine:smoke": "uv run --project engine python -m kittenvoice_engine.smoke"
+    "engine:smoke": "uv run --project engine python -m kittenvoice_engine.smoke",
+    "engine:test": "uv run --project engine python -m unittest discover -s engine/tests -t engine"
   },
   "keywords": [
     "tts",
