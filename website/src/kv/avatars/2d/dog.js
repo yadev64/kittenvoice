@@ -197,7 +197,7 @@ function tail(ctx, rig, x, y, k) {
 }
 
 export default defineAvatar2D(
-  { id: 'dog', name: 'Dog', tagline: 'Loyal pair-programmer', palette: { primary: C.fur, secondary: C.cream, eye: C.eye } },
+  { id: 'dog', name: 'Pumi', kind: 'Dog', tagline: 'Loyal pair-programmer', palette: { primary: C.fur, secondary: C.cream, eye: C.eye } },
   (ctx, rig, { variant }) => {
     if (variant === 'full') {
       groundShadow(ctx, 100, 192, 38);

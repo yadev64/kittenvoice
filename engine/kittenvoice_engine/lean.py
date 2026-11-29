@@ -128,7 +128,8 @@ def _rhyme(w, lookup):
 
 def _segment(w, lookup, max_len=40):
     """Split a lower-case run into dictionary words where possible ("dblclick" -> d b l + click), spelling the rest.
-    Dynamic programming over split points: a dictionary piece (3+ letters) costs 1, a spelled letter costs 2."""
+    Dynamic programming over split points: a dictionary piece (3+ letters) costs 1, a rhyming piece 1.5, a spelled
+    letter 2."""
     if len(w) > max_len:
         return " ".join(_segment(w[i:i + max_len], lookup) for i in range(0, len(w), max_len))
     n = len(w)
@@ -142,6 +143,12 @@ def _segment(w, lookup, max_len=40):
                 ps = lookup(w[start:end])
                 if ps:
                     best[end] = (best[start][0] + 1, (start, ps))
+                    continue
+            # A short sayable piece that rhymes with a dictionary word ("chrom" like "tom") costs a little more.
+            if end - start <= 6 and best[start][0] + 1.5 < best[end][0]:
+                ps = _rhyme(w[start:end], lookup)
+                if ps:
+                    best[end] = (best[start][0] + 1.5, (start, ps))
     out, i = [], n
     while i > 0:
         start, ps = best[i][1]

@@ -72,7 +72,7 @@ function ring(ctx, cx, cy, R, rgb, o, front) {
 }
 
 export default defineAvatar2D(
-  { id: 'orb', name: 'Magic Orb', tagline: 'Pure Jarvis energy', palette: { primary: '#38e1ff', secondary: '#0b2a4a', eye: '#e8fbff' } },
+  { id: 'orb', name: 'Aurel', kind: 'Magic Orb', tagline: 'Pure Jarvis energy', palette: { primary: '#38e1ff', secondary: '#0b2a4a', eye: '#e8fbff' } },
   (ctx, rig, { accent, variant }) => {
     const rgb = rgbOf(/^#[0-9a-f]{6}$/i.test(accent) ? accent : '#38e1ff');
     const full = variant === 'full';

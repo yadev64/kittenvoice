@@ -48,7 +48,7 @@ function Stage({ id, style }) {
       <div className="cast-stage__head">
         <div>
           <p className="cast-stage__name">{a.name}</p>
-          <p className="cast-stage__voice">Voice {VOICES[id].voice} · {a.tagline}</p>
+          <p className="cast-stage__voice">{a.kind} · Voice {VOICES[id].voice} · {a.tagline}</p>
         </div>
         <div className="seg" role="radiogroup" aria-label="Drawing style">
           {['2d', '3d'].map((s) => (
@@ -137,7 +137,7 @@ export default function Cast() {
                   <Still id={a.id} style={style} w={200} h={168} className="cast-card__still" />
                   <span className="cast-card__meta">
                     <span className="cast-card__name">{a.name}</span>
-                    <span className="cast-card__voice">{VOICES[a.id].voice}</span>
+                    <span className="cast-card__voice">{a.kind}</span>
                   </span>
                 </button>
               </li>

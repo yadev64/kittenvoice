@@ -198,7 +198,7 @@ function drawstrings(ctx, x, y, len, k = 1) {
 }
 
 export default defineAvatar2D(
-  { id: 'buddy', name: 'Buddy', tagline: 'Friendly anime sidekick', palette: { primary: C.hoodie, secondary: C.hair, eye: C.eye } },
+  { id: 'buddy', name: 'Tavi', kind: 'Buddy', tagline: 'Friendly anime sidekick', palette: { primary: C.hoodie, secondary: C.hair, eye: C.eye } },
   (ctx, rig, { variant }) => {
     const tilt = Math.sin(rig.time * 1.3) * 0.035;
     if (variant === 'full') {

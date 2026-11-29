@@ -1,32 +1,32 @@
 {
   "kitten": {
     "voice": "Serena",
-    "text": "Hi! I'm Kitten. Your agent just finished, and all the tests pass. Want me to read the next one?",
-    "seconds": 5.72
+    "text": "Hi! I'm Saffi. Your agent just finished, and all the tests pass. Want me to read the next one?",
+    "seconds": 5.7
   },
   "owl": {
     "voice": "Edith",
-    "text": "Hello. I'm Owl. Your API session is done: three files changed, and the migration ran cleanly.",
-    "seconds": 6.28
+    "text": "Hello. I'm Hoshi. Your API session is done: three files changed, and the migration ran cleanly.",
+    "seconds": 6.45
   },
   "dog": {
     "voice": "Danny",
-    "text": "Hey hey! I'm Dog. The deploy is live, and every health check is green. Good job, team!",
-    "seconds": 5.9
+    "text": "Hey hey! I'm Pumi. The deploy is live, and every health check is green. Good job, team!",
+    "seconds": 5.95
   },
   "buddy": {
     "voice": "Grace",
-    "text": "Hi there! I'm Buddy. OpenCode fixed the login bug. Should I open the pull request?",
-    "seconds": 5.15
+    "text": "Hi there! I'm Tavi. OpenCode fixed the login bug. Should I open the pull request?",
+    "seconds": 5.2
   },
   "robot": {
     "voice": "Max",
-    "text": "Greetings. Robot online. Build complete in forty two seconds. No errors detected.",
+    "text": "Greetings. Chromwell online. Build complete in forty two seconds. No errors detected.",
     "seconds": 6.42
   },
   "orb": {
     "voice": "Otis",
-    "text": "Good evening. All systems online. Claude Code has finished the refactor and is awaiting your review.",
-    "seconds": 6.58
+    "text": "Good evening. I'm Aurel. Claude Code has finished the refactor and is awaiting your review.",
+    "seconds": 5.62
   }
 }

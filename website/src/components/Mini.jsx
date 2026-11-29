@@ -4,7 +4,7 @@ import { play, VOICES } from '../lib/voice.js';
 import { themeStyle, useCaption } from './Widget.jsx';
 import { IconPlay } from './icons.jsx';
 
-/** The Mini bubble: the Dog live (2D, no WebGL), its level ring, and the session badge. */
+/** The Mini bubble: Pumi the Dog live (2D, no WebGL), its level ring, and the session badge. */
 function Bubble() {
   const box = useRef(null);
   const avatar = useLiveAvatar(box, { id: 'dog', style: '2d', variant: 'face', near: 300 });
@@ -14,7 +14,7 @@ function Bubble() {
       <button
         type="button"
         className="kvm__bubble"
-        aria-label={speaking ? 'Stop the Dog' : 'Play the Dog’s voice'}
+        aria-label={speaking ? 'Stop Pumi' : 'Play Pumi’s voice'}
         onClick={() => {
           avatar.current?.poke('jump');
           play('dog');
@@ -63,7 +63,7 @@ export default function Mini() {
               <button type="button" className={`play-pill${speaking ? ' is-on' : ''}`} onClick={() => play('dog')} aria-pressed={speaking} style={themeStyle('dog')}>
                 <span className="play-pill__disc"><IconPlay playing={speaking} /></span>
                 <span className="play-pill__words">
-                  <span className="play-pill__main">{speaking ? 'Stop the Dog' : loading ? 'Loading the voice' : 'Play the Dog’s voice'}</span>
+                  <span className="play-pill__main">{speaking ? 'Stop Pumi' : loading ? 'Loading the voice' : 'Play Pumi’s voice'}</span>
                   <span className="play-pill__sub">Voice {VOICES.dog.voice}, {VOICES.dog.seconds.toFixed(1)} s</span>
                 </span>
               </button>

@@ -27,8 +27,8 @@ types again. Success: developers install it by handing the GitHub URL to their a
 
 - Fully local and private: speech is synthesised on the user's machine with KittenTTS; nothing leaves it.
 - Session-aware: every utterance is labelled with its agent and project; several sessions queue instead of overlapping.
-- A character, not a notification: anime-style Kitten, Owl, Dog, Buddy, plus a chrome Robot and a Jarvis-style Magic
-  Orb, each with its own voice, in 2D or 3D.
+- A character, not a notification: anime-style Saffi (Kitten), Hoshi (Owl), Pumi (Dog), Tavi (Buddy), plus
+  Chromwell (a chrome Robot) and Aurel (a Jarvis-style Magic Orb), each with its own voice, in 2D or 3D.
 - Installs by asking your agent ("Install KittenVoice from github.com/yadev64/kittenvoice").
 - Free and open source (MIT).
 
@@ -43,7 +43,8 @@ to talk). Controlled from the widget, tray, settings window, a `kittenvoice` CLI
 - Agents: Claude Code (hooks), OpenCode (plugin), any script via `kittenvoice say`.
 - Voices: KittenTTS 2 nano (default) and other KittenTTS models; English voices Eleanor, Martha, Serena, Iris, Grace,
   Edith, Otis, Vincent, Max, Danny, plus de/es/it/pt/ru/hi/fr voices.
-- Character → voice: Kitten Serena, Owl Edith, Dog Danny, Buddy Grace, Robot Max, Orb Otis.
+- Character → voice: Saffi (Kitten) Serena, Hoshi (Owl) Edith, Pumi (Dog) Danny, Tavi (Buddy) Grace,
+  Chromwell (Robot) Max, Aurel (Orb) Otis. Names were checked against existing characters, mascots and apps.
 - Memory (macOS physical footprint): ~210 MB idle with the engine released, ~400 MB with it loaded.
 - Repo: https://github.com/yadev64/kittenvoice · License MIT.
 - Undecided: Buy Me a Coffee link (placeholder until the owner provides it); custom domain.

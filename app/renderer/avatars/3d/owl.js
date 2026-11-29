@@ -49,7 +49,7 @@ function foot(side) {
 }
 
 export default defineAvatar3D(
-  { id: 'owl', name: 'Owl', tagline: 'Wise night-shift co-pilot', palette: { primary: C.body, secondary: C.wing, eye: C.eye } },
+  { id: 'owl', name: 'Hoshi', kind: 'Owl', tagline: 'Wise night-shift co-pilot', palette: { primary: C.body, secondary: C.wing, eye: C.eye } },
   ({ variant }) => {
     const root = new THREE.Group();
     const full = variant === 'full';

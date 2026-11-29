@@ -36,7 +36,7 @@ export default function Micro() {
             decoding="async"
             width="520"
             height="130"
-            alt="The Dog standing on the taskbar edge with a speech bubble: Claude Code · kittenvoice, Done. I refactored the session queue"
+            alt="Pumi the Dog standing on the taskbar edge with a speech bubble: Claude Code · kittenvoice, Done. I refactored the session queue"
           />
           <span className="micro-bar" aria-hidden="true" />
         </div>

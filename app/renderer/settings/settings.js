@@ -70,7 +70,7 @@ async function buildGallery() {
     card.style.setProperty('--c2', a.theme.bg[1]);
     card.innerHTML = `<div class="stage"><img alt=""></div><div class="meta"><b></b><span></span></div>`;
     card.querySelector('b').textContent = a.name;
-    card.querySelector('span').textContent = a.tagline;
+    card.querySelector('span').textContent = `${a.kind} · ${a.tagline}`;
     card.onclick = () => save({ avatar: a.id });
     const stage = card.querySelector('.stage');
     // Hovering brings the card to life; leaving frees it again.
@@ -108,7 +108,8 @@ async function buildHero() {
   const i = previews.findIndex((p) => p.hero);
   if (i >= 0) previews.splice(i, 1)[0].inst.dispose();
   previews.push(await mount($('#hero'), S.avatar, S.style, { hero: true }));
-  $('#heroName').textContent = `${AVATARS.find((a) => a.id === S.avatar)?.name || ''} · ${S.style.toUpperCase()}`;
+  const cur = AVATARS.find((a) => a.id === S.avatar);
+  $('#heroName').textContent = cur ? `${cur.name} the ${cur.kind} · ${S.style.toUpperCase()}` : '';
 }
 
 let last = performance.now();
