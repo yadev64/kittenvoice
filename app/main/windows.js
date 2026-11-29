@@ -3,7 +3,7 @@ import path from 'node:path';
 import { APP_ROOT } from './paths.js';
 import { floatAbove, isMac } from './platform.js';
 
-export const SIZES = { normal: { width: 380, height: 540 }, mini: { width: 190, height: 210 }, microHeight: 200 };
+export const SIZES = { normal: { width: 380, height: 540 }, mini: { width: 190, height: 210 }, microHeight: 130 };
 const PRELOAD = (name) => path.join(APP_ROOT, 'app', 'preload', `${name}.cjs`);
 const PAGE = (name) => path.join(APP_ROOT, 'app', 'renderer', name, 'index.html');
 
@@ -91,6 +91,8 @@ export class Widget {
       if (!d && this.win && !this.win.isDestroyed()) d = screen.getDisplayMatching(this.win.getBounds());
       d ||= screen.getPrimaryDisplay();
       const wa = d.workArea;
+      // While the pet is held or falling the window covers the whole work area so it can be carried anywhere.
+      if (this.lifted) return { x: wa.x, y: wa.y, width: wa.width, height: wa.height, displayId: d.id };
       return { x: wa.x, y: wa.y + wa.height - SIZES.microHeight, width: wa.width, height: SIZES.microHeight, displayId: d.id };
     }
     const size = SIZES[mode];
@@ -108,6 +110,7 @@ export class Widget {
       this.#saveWindows({ microDisplayId: d.id });
     }
     this.mode = mode;
+    this.lifted = false;
     const { displayId, ...b } = this.boundsFor(mode);
     this.win.setBounds(b);
     this.hitRects = [];
@@ -140,6 +143,13 @@ export class Widget {
         this.win.setBounds(b);
         this.#saveWindows({ [this.mode]: { x: b.x, y: b.y } });
       }
+    });
+    ipcMain.on('widget:lift', (e, on) => {
+      if (e.sender !== this.win?.webContents || this.mode !== 'micro' || this.lifted === !!on) return;
+      this.lifted = !!on;
+      const { displayId, ...b } = this.boundsFor('micro');
+      this.win.setBounds(b);
+      this.send('lift', { lifted: this.lifted, width: b.width, height: b.height });
     });
     for (const ch of ['ended', 'cmd', 'ready']) {
       ipcMain.on(`widget:${ch}`, (e, payload) => {

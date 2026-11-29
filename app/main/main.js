@@ -12,6 +12,7 @@ import { Widget, openSettingsWindow, settingsWindow } from './windows.js';
 import { createTray, registerStopShortcut, menuTemplate } from './tray.js';
 import { earlySwitches, setLaunchAtLogin, isMac } from './platform.js';
 import { integrationStatus, installHooks, uninstallHooks } from '../../cli/install-hooks.mjs';
+import { CHARACTER_VOICES } from '../shared/characters.js';
 
 async function anotherInstanceRunning() {
   try {
@@ -146,6 +147,10 @@ engine.on('load_error', (model, err) => log('model load failed', model, err));
 settings.on('change', (s, keys) => {
   broadcast('settings', s);
   if (keys.includes('mode')) widget?.applyMode(s.mode);
+  if (keys.includes('avatar') && CHARACTER_VOICES[s.avatar]) {
+    // Introduce the new character in its own voice (replaces any previous intro still playing).
+    service.say({ text: CHARACTER_VOICES[s.avatar].intro, raw: true, session: { id: 'character', agent: 'app', label: 'KittenVoice' } });
+  }
   if (keys.includes('model')) engine.loadModel(s.model);
   if (keys.includes('stopShortcut')) registerStopShortcut(s.stopShortcut, () => service.stop());
   if (keys.includes('launchAtLogin')) applyLoginItem(s.launchAtLogin);

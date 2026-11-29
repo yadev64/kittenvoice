@@ -5,7 +5,7 @@ export function demoBridge() {
   const handlers = {};
   const emit = (ch, p) => (handlers[ch] || []).forEach((f) => f(p));
   const settings = {
-    avatar: q.get('avatar') || 'owl',
+    avatar: q.get('avatar') || 'kitten',
     style: q.get('style') || '3d',
     mode: q.get('mode') || 'normal',
     accent: '#' + (q.get('accent') || '38e1ff'),
@@ -42,5 +42,6 @@ export function demoBridge() {
     hitRects() {},
     dragStart() {},
     dragEnd() {},
+    lift() {},
   };
 }
