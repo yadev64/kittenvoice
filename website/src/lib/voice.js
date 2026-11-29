@@ -54,12 +54,27 @@ function ensure() {
   return ctx;
 }
 
+const bytes = new Map();
+/** Start downloading a clip (no decoding, no audio context): called the moment a finger or pointer lands on a
+ *  play control, so the clip is usually in hand by the time the click arrives. */
+export function warm(id) {
+  if (!id || bytes.has(id) || buffers.has(id)) return;
+  const p = fetch(`/voices/${id}.mp3`).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status))));
+  p.catch(() => bytes.delete(id));
+  bytes.set(id, p);
+}
+if (typeof document !== 'undefined') {
+  const onIntent = (e) => warm(e.target.closest?.('[data-voice]')?.dataset.voice);
+  for (const t of ['pointerover', 'pointerdown', 'focusin']) document.addEventListener(t, onIntent, { passive: true, capture: true });
+}
+
 async function load(id) {
   if (buffers.has(id)) return buffers.get(id);
-  const res = await fetch(`/voices/${id}.mp3`);
-  const data = await res.arrayBuffer();
+  warm(id);
+  const data = (await bytes.get(id)).slice(0);
   const buf = await new Promise((ok, fail) => ctx.decodeAudioData(data, ok, fail));
   buffers.set(id, buf);
+  bytes.delete(id);
   return buf;
 }
 

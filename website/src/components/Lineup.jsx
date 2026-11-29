@@ -1,6 +1,6 @@
 // The six characters side by side as one picture: each drawn once by its own 2D code, then set on one canvas.
-import { useEffect, useState } from 'react';
-import { AVATARS, snapshot } from '../lib/avatar.js';
+import { useEffect, useRef, useState } from 'react';
+import { AVATARS, snapshot, useNear } from '../lib/avatar.js';
 
 const W = 180;
 const H = 200;
@@ -20,7 +20,7 @@ async function compose(cols) {
   );
   const rows = Math.ceil(imgs.length / cols);
   const c = document.createElement('canvas');
-  const s = 2;
+  const s = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
   c.width = cols * W * s;
   c.height = rows * H * s;
   const ctx = c.getContext('2d');
@@ -30,17 +30,19 @@ async function compose(cols) {
 
 export default function Lineup({ cols = 3, className = '' }) {
   const [src, setSrc] = useState('');
+  const ref = useRef(null);
+  const near = useNear(ref);
   useEffect(() => {
+    if (!near) return;
     let dead = false;
-    const t = setTimeout(() => compose(cols).then((u) => !dead && setSrc(u)), 300);
+    compose(cols).then((u) => !dead && setSrc(u));
     return () => {
       dead = true;
-      clearTimeout(t);
     };
-  }, [cols]);
+  }, [near, cols]);
   return src ? (
-    <img loading="lazy" className={className} decoding="async" src={src} width={cols * W} height={Math.ceil(AVATARS.length / cols) * H} alt="The six characters side by side: Saffi the Kitten, Hoshi the Owl, Pumi the Dog, Tavi the Buddy, Chromwell the Robot and Aurel the Magic Orb" />
+    <img ref={ref} loading="lazy" className={className} decoding="async" src={src} width={cols * W} height={Math.ceil(AVATARS.length / cols) * H} alt="The six characters side by side: Saffi the Kitten, Hoshi the Owl, Pumi the Dog, Tavi the Buddy, Chromwell the Robot and Aurel the Magic Orb" />
   ) : (
-    <span className={className} aria-hidden="true" />
+    <span ref={ref} className={className} aria-hidden="true" />
   );
 }

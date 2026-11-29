@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AVATARS, byId, reducedMotion, snapshot, useLiveAvatar } from '../lib/avatar.js';
+import { AVATARS, byId, reducedMotion, snapshot, useLiveAvatar, useNear } from '../lib/avatar.js';
 import { play, stop, VOICES } from '../lib/voice.js';
 import { set, useStore } from '../lib/store.js';
 import { themeStyle, useCaption } from './Widget.jsx';
@@ -9,15 +9,16 @@ import { IconPlay } from './icons.jsx';
 export function Still({ id, style, variant = 'face', w, h, className = '' }) {
   const ref = useRef(null);
   const [src, setSrc] = useState('');
+  const near = useNear(ref);
   useEffect(() => {
+    if (!near) return;
     let dead = false;
-    // drawn once the page has painted: one character at a time, each context released at once
-    const t = setTimeout(() => snapshot(id, style, variant, w, h).then((u) => !dead && setSrc(u)), 300);
+    // one character at a time, each context released at once
+    snapshot(id, style, variant, w, h).then((u) => !dead && setSrc(u));
     return () => {
       dead = true;
-      clearTimeout(t);
     };
-  }, [id, style, variant, w, h]);
+  }, [near, id, style, variant, w, h]);
   return (
     <span className={`still ${className}`} ref={ref} aria-hidden="true">
       {src ? <img loading="lazy" src={src} alt="" width={w} height={h} decoding="async" /> : null}
@@ -60,6 +61,7 @@ function Stage({ id, style }) {
       </div>
       <button
         type="button"
+        data-voice={id}
         className="cast-stage__art"
         aria-label={speaking ? `Stop ${a.name}` : `Play ${a.name}’s voice`}
         onClick={() => {
@@ -71,7 +73,7 @@ function Stage({ id, style }) {
         <span className="cast-stage__avatar" ref={box} aria-hidden="true" />
       </button>
       <div className="cast-stage__foot">
-        <button type="button" className={`play-pill${speaking ? ' is-on' : ''}${tried ? '' : ' is-hint'}`} onClick={() => play(id)} aria-pressed={speaking}>
+        <button type="button" data-voice={id} className={`play-pill${speaking ? ' is-on' : ''}${tried ? '' : ' is-hint'}`} onClick={() => play(id)} aria-pressed={speaking}>
           <span className="play-pill__disc"><IconPlay playing={speaking} /></span>
           <span className="play-pill__words">
             <span className="play-pill__main">{speaking ? `Stop ${a.name}` : loading ? 'Loading the voice' : `Play ${a.name}’s voice`}</span>
@@ -120,6 +122,7 @@ export default function Cast() {
               <li key={a.id}>
                 <button
                   type="button"
+                  data-voice={a.id}
                   className={`cast-card${a.theme.hud ? ' is-hud' : ''}`}
                   aria-pressed={cast === a.id}
                   style={{ '--c1': a.theme.bg[0], '--c2': a.theme.bg[1], '--c-ink': a.theme.ink, '--c-sub': a.theme.sub, '--c-accent': a.theme.accent }}
