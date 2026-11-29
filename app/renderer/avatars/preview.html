@@ -1,0 +1,79 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>KittenVoice avatar preview</title>
+<script type="importmap">{ "imports": { "three": "../../../node_modules/three/build/three.module.js" } }</script>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: radial-gradient(circle at 50% 30%, #13233a, #05080f 70%); color: #cfe9ff; font: 12px ui-monospace, Menlo, monospace; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; padding: 12px; }
+  .cell { background: rgba(255,255,255,0.03); border: 1px solid rgba(120,200,255,0.15); border-radius: 14px; padding: 8px; }
+  .stage { width: 100%; aspect-ratio: 1; }
+  .label { text-align: center; opacity: .7; margin-top: 4px; }
+  .bar { padding: 8px 12px; display: flex; gap: 12px; align-items: center; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <label><input type="checkbox" id="speak" checked> speaking</label>
+  <label><input type="checkbox" id="walk"> walking</label>
+  <button data-r="jump">jump</button><button data-r="spin">spin</button><button data-r="pounce">pounce</button><button data-r="happy">happy</button><button data-r="surprised">surprised</button>
+</div>
+<div class="grid" id="grid"></div>
+<script type="module">
+import { AVATARS, loadAvatar } from './registry.js';
+import { createRig, stepRig, fakeVoice, react } from './rig.js';
+
+const q = new URLSearchParams(location.search);
+const only = q.get('avatar');
+const styles = q.get('style') ? [q.get('style')] : ['2d', '3d'];
+const variants = q.get('variant') ? [q.get('variant')] : ['face', 'full'];
+if (q.get('speak') === '0') document.getElementById('speak').checked = false;
+if (q.get('walk') === '1') document.getElementById('walk').checked = true;
+const grid = document.getElementById('grid');
+const items = [];
+for (const a of AVATARS.filter((a) => !only || a.id === only)) {
+  for (const style of styles) for (const variant of variants) {
+    const cell = document.createElement('div');
+    cell.className = 'cell';
+    cell.innerHTML = `<div class="stage"></div><div class="label">${a.id} · ${style} · ${variant}</div>`;
+    grid.appendChild(cell);
+    const stage = cell.querySelector('.stage');
+    try {
+      const mod = await loadAvatar(a.id, style);
+      const inst = mod.create(stage, { accent: q.get('accent') || '#38e1ff', variant });
+      items.push({ inst, rig: createRig(), stage });
+    } catch (e) {
+      cell.querySelector('.label').textContent += ' — ERROR ' + e.message;
+      console.error(e);
+    }
+  }
+}
+let mouse = null;
+addEventListener('mousemove', (e) => (mouse = { x: e.clientX, y: e.clientY }));
+document.querySelectorAll('[data-r]').forEach((b) => (b.onclick = () => items.forEach((i) => react(i.rig, b.dataset.r))));
+const freeze = q.get('t');
+let last = performance.now();
+function frame(now) {
+  const dt = freeze ? 0.016 : (now - last) / 1000;
+  last = now;
+  const speaking = document.getElementById('speak').checked;
+  const walking = document.getElementById('walk').checked;
+  for (const it of items) {
+    let gaze = null;
+    if (mouse) {
+      const r = it.stage.getBoundingClientRect();
+      gaze = { x: (mouse.x - (r.left + r.width / 2)) / 300, y: (mouse.y - (r.top + r.height / 2)) / 300 };
+    }
+    const v = fakeVoice(it.rig.time);
+    stepRig(it.rig, dt, { rms: speaking ? v.rms : 0, centroid: v.centroid, speaking, gaze, walking, facing: 1 });
+    it.inst.update(it.rig, dt);
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+window.__ready = true;
+</script>
+</body>
+</html>

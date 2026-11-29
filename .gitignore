@@ -7,3 +7,4 @@ dist/
 out/
 *.log
 .specify/feature.json
+.playwright-mcp/
