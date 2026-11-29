@@ -594,3 +594,16 @@ footer.closing .closing__cta h2 { font-size: var(--t-h1, clamp(38px, 3vw + 20px,
   /* cards and frames feel like objects, not flat panels */
   .frame { box-shadow: 0 18px 40px rgba(43, 29, 36, 0.10); }
 }
+
+/* phones and tablets: the coffee button lives in the menu sheet, so a round coffee icon sits beside the menu button */
+.nav-coffee-mini { display: none; }
+@media (max-width: 1023px) {
+  .nav:not(.is-open) .nav-coffee-mini {
+    display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 999px;
+    background: #ffdd00; box-shadow: 0 4px 12px rgba(13, 12, 34, 0.12); transition: transform 0.15s, background 0.15s;
+  }
+  .nav-coffee-mini:hover { background: #ffe433; transform: translateY(-1px); }
+  .nav-coffee-mini:active { transform: scale(0.96); }
+  .nav-coffee-mini img { width: 22px; height: 22px; }
+  .nav:not(.is-open) .nav-coffee-mini + .nav__toggle { margin-left: 0; }
+}
