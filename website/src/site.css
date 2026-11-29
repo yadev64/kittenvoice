@@ -549,3 +549,48 @@ footer.closing .closing__cta h2 { font-size: var(--t-h1, clamp(38px, 3vw + 20px,
 .coffee-qr__label { flex: none; white-space: nowrap; font-size: 15px; line-height: 1.35; font-weight: 600; }
 @media (max-width: 1023px), (pointer: coarse) { .coffee-qr { display: none; } }
 @media (prefers-reduced-motion: reduce) { .coffee-qr { transition: none; } }
+
+/* ── phone: more life ──────────────────────────────────────────────────
+   Desktop gets its colour from big gradient frames that fill the screen; on a phone those frames shrink and the page
+   turns into one long cream scroll. Here each section takes its character's colour as a soft full-width band, display
+   type gets heavier, pictures come straight after their heading, and the widgets show more of themselves. */
+@media (max-width: 639px) {
+  :root { --display-weight: 600; }
+  h1, h2 { letter-spacing: -0.02em; }
+
+  /* colour bands: the character that stars in each section lends it a tint */
+  main > section.hero { background: linear-gradient(180deg, #fff8f3 0%, #ffe9e4 55%, #ffd9e2 100%); }
+  main > section#normal { background: linear-gradient(180deg, #f6f0ff 0%, #fbf8ff 100%); }
+  main > section#mini { background: linear-gradient(180deg, #e9f6ff 0%, #fff8e8 100%); }
+  main > section#micro { background: linear-gradient(180deg, #fff3e0 0%, #fff8f3 100%); }
+  main > section#support { background: linear-gradient(180deg, #fff6d6 0%, #fff8f3 100%); }
+  h2 .muted { color: var(--p-accent, #e0466c); opacity: 0.9; }
+
+  /* hero: a bigger, livelier widget with its header and live caption */
+  .hero .kvw__head { display: flex; }
+  .hero .kvw__caption { display: -webkit-box; }
+  .hero .kvw__stage { height: 200px; }
+  .hero .kvw__avatar { width: 200px; height: 200px; }
+  .hero .hero__art { box-shadow: 0 24px 50px rgba(224, 70, 108, 0.18); flex: none !important; height: auto !important; min-height: 0 !important; margin-bottom: calc(-1 * var(--s-5)); }
+  .hero__lead { font-size: 18px; }
+  .hero__proof { display: inline-block; padding: 8px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.7); }
+
+  /* Normal: heading, then the widget, then the parts as tappable cards */
+  .kv-two#normal > .wrap.grid { display: flex; flex-direction: column; gap: var(--s-5); }
+  #normal .group { display: contents; }
+  #normal .section-head { order: 0; }
+  #normal .normal-frame { order: 1; }
+  #normal .tour { order: 2; gap: 10px; }
+  #normal .tour__row { padding: 14px 16px; border-radius: 16px; border: 1px solid rgba(123, 95, 174, 0.16); background: rgba(255, 255, 255, 0.75) !important; }
+  #normal .tour__row[aria-pressed="true"] { border-color: rgba(123, 95, 174, 0.55); box-shadow: 0 8px 22px rgba(123, 95, 174, 0.16); }
+  #normal .tour__row[aria-pressed="true"] .tour__title { color: #6b4fa3; }
+  #normal .tour__title { font-size: 18px; }
+  #normal .tour__body { font-size: 15px; }
+
+  /* Micro: zoom the screenshot onto the pet and its bubble */
+  .frame.micro-frame { min-height: 0; padding: 0; overflow: hidden; }
+  .frame.micro-frame > .micro-shot { display: block; width: 100%; height: 150px; margin: 12px 0 0; object-fit: cover; object-position: 62% 100%; }
+
+  /* cards and frames feel like objects, not flat panels */
+  .frame { box-shadow: 0 18px 40px rgba(43, 29, 36, 0.10); }
+}
